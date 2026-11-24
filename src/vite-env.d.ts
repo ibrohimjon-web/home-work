@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_APPCHECK_SITE_KEY?: string
   readonly VITE_FIREBASE_APPCHECK_DEBUG?: string
   readonly VITE_GEMINI_MODEL?: string
+  readonly VITE_GEMINI_FAST_MODEL?: string
   readonly VITE_FILE_BACKEND?: 'storage' | 'firestore'
   readonly VITE_YOUTUBE_API_KEY?: string
 }

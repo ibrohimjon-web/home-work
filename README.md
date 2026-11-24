@@ -64,7 +64,7 @@ firebase deploy --only storage   # faqat Blaze + Storage yoqilgan bo'lsa
 
 ### 6. Firebase AI Logic (Gemini)
 **Build → AI Logic → Get started → Gemini Developer API** (Spark rejada ham bepul limit bilan ishlaydi).
-API kalit kodda turmaydi — Firebase o'zi boshqaradi. Model `.env` da: `VITE_GEMINI_MODEL=gemini-2.5-flash`
+API kalit kodda turmaydi — Firebase o'zi boshqaradi. Modellar `.env` da: `VITE_GEMINI_MODEL=gemini-3.5-flash` (kuchli: OCR, audio, Murphy) va `VITE_GEMINI_FAST_MODEL=gemini-flash-lite-latest` (tez: tarjima, testlar). Biri band yoki eskirgan bo'lsa, ilova ikkinchisiga o'tadi; Google yangi model chiqarsa shu yerda almashtirasiz.
 (Google yangi model chiqarsa, shu yerda almashtirasiz).
 
 ### 7. App Check (reCAPTCHA v3)

@@ -31,9 +31,11 @@ if (isFirebaseConfigured) {
 
   const siteKey = env.VITE_FIREBASE_APPCHECK_SITE_KEY
   if (siteKey) {
-    if (import.meta.env.DEV && env.VITE_FIREBASE_APPCHECK_DEBUG === 'true') {
-      // Konsolda debug token chiqadi — uni Firebase Console → App Check → Manage debug tokens ga qo'shing
-      self.FIREBASE_APPCHECK_DEBUG_TOKEN = true
+    const debug = env.VITE_FIREBASE_APPCHECK_DEBUG?.trim()
+    if (import.meta.env.DEV && debug) {
+      // "true" — token konsolda chiqadi; UUID — doimiy token.
+      // Ikkalasi ham Firebase Console → App Check → Manage debug tokens ga qo'shiladi.
+      self.FIREBASE_APPCHECK_DEBUG_TOKEN = debug === 'true' ? true : debug
     }
     initializeAppCheck(app, {
       provider: new ReCaptchaV3Provider(siteKey),

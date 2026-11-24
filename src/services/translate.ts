@@ -47,6 +47,7 @@ export async function fillTranslations(
       system: SYSTEM,
       prompt: `Quyidagi so'zlar uchun tarjimalarni JSON ko'rinishida qaytar:\n${JSON.stringify(payload, null, 1)}`,
       temperature: 0.2,
+      tier: 'fast',
     })
     for (const it of res.items ?? []) {
       const row = out[it.i]
