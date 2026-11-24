@@ -26,6 +26,8 @@ export interface Exercise {
   items: ExerciseItem[]
   /** Javoblar AI tomonidan tuzilgan (kitob kalitidan emas) */
   aiAnswers?: boolean
+  /** Qayerdan: kitob sahifasidan yoki AI tuzgan */
+  origin?: 'page' | 'ai'
 }
 
 export interface ExerciseSet {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Check, Eye, RotateCcw, Sparkles, X } from 'lucide-react'
+import { Check, Eye, Loader2, RotateCcw, Sparkles, X } from 'lucide-react'
 import type { Exercise, ExerciseItem } from '@/types/exercise'
 
 /** Javoblarni solishtirish: katta-kichik harf, ortiqcha probel, tirnoq turlari va oxirgi tinish belgisi hisobga olinmaydi */
@@ -40,6 +40,9 @@ const KIND_LABEL: Record<Exercise['kind'], string> = {
   correct: "Xatoni tuzating",
 }
 
+/** Ochiq savollarni baholovchi (masalan AI) */
+export type ShortGrader = (items: Array<{ question: string; expected: string; answer: string }>) => Promise<Array<{ ok: boolean; comment: string }>>
+
 export interface ExerciseResult {
   correct: number
   total: number
@@ -49,15 +52,20 @@ export function ExerciseView({
   exercise,
   index,
   onChecked,
+  grader,
 }: {
   exercise: Exercise
   index?: number
   onChecked?: (r: ExerciseResult) => void
+  grader?: ShortGrader
 }) {
   const { kind, items } = exercise
   const [answers, setAnswers] = useState<string[]>(() => items.map(() => ''))
   const [checked, setChecked] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const [grades, setGrades] = useState<Array<{ ok: boolean; comment: string }> | null>(null)
+  const [grading, setGrading] = useState(false)
+  const [gradeErr, setGradeErr] = useState<string | null>(null)
 
   const matchOptions = useMemo(
     () => (kind === 'match' ? seededShuffle(items.map((i) => i.answer), items.length * 7 + (index ?? 0)) : []),
@@ -67,13 +75,30 @@ export function ExerciseView({
   const set = (i: number, v: string) => {
     setAnswers((a) => a.map((x, k) => (k === i ? v : x)))
     if (checked) setChecked(false)
+    if (grades) setGrades(null)
   }
 
-  const gradable = kind !== 'short'
-  const results = items.map((it, i) => isCorrect(it, answers[i]))
+  const aiGraded = kind === 'short' && !!grader
+  const gradable = kind !== 'short' || (aiGraded && !!grades)
+  const results = items.map((it, i) => (kind === 'short' ? !!grades?.[i]?.ok : isCorrect(it, answers[i])))
   const score = results.filter(Boolean).length
 
-  function check() {
+  async function check() {
+    if (aiGraded) {
+      setGrading(true)
+      setGradeErr(null)
+      try {
+        const g = await grader!(items.map((it, i) => ({ question: it.prompt, expected: it.answer, answer: answers[i] })))
+        setGrades(g)
+        setChecked(true)
+        onChecked?.({ correct: g.filter((x) => x.ok).length, total: items.length })
+      } catch (e) {
+        setGradeErr(e instanceof Error ? e.message : String(e))
+      } finally {
+        setGrading(false)
+      }
+      return
+    }
     setChecked(true)
     onChecked?.({ correct: score, total: items.length })
   }
@@ -81,6 +106,7 @@ export function ExerciseView({
     setAnswers(items.map(() => ''))
     setChecked(false)
     setRevealed(false)
+    setGrades(null)
   }
 
   const state = (i: number): 'ok' | 'bad' | null => (checked && gradable ? (results[i] ? 'ok' : 'bad') : null)
@@ -200,9 +226,15 @@ export function ExerciseView({
               )}
 
               {kind === 'short' ? (
-                (checked || revealed) && (
-                  <div className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">Namunaviy javob: {it.answer}</div>
-                )
+                <>
+                  {grades?.[i] && (
+                    <div className={`mt-1 text-xs ${grades[i].ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                      {grades[i].ok ? '✓ ' : '✗ '}
+                      {grades[i].comment}
+                    </div>
+                  )}
+                  {(checked || revealed) && <div className="mt-1 text-xs text-slate-500">Namunaviy javob: {it.answer}</div>}
+                </>
               ) : (
                 <Correction i={i} />
               )}
@@ -215,8 +247,8 @@ export function ExerciseView({
       </ol>
 
       <footer className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-        <button className="btn-primary" onClick={check}>
-          <Check size={16} /> Tekshirish
+        <button className="btn-primary" onClick={check} disabled={grading}>
+          {grading ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} {grading ? 'AI baholamoqda…' : 'Tekshirish'}
         </button>
         <button className="btn-outline" onClick={() => setRevealed((v) => !v)}>
           <Eye size={16} /> {revealed ? 'Javoblarni yashirish' : "Javoblarni ko'rsatish"}
@@ -230,6 +262,7 @@ export function ExerciseView({
           </span>
         )}
       </footer>
+      {gradeErr && <p className="text-sm text-rose-600">{gradeErr}</p>}
     </section>
   )
 }

@@ -8,3 +8,5 @@ dev-dist
 *.log
 firebase-debug.log*
 data/murphy/pages
+tsconfig.tsbuildinfo
+public/__*

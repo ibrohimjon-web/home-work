@@ -15,6 +15,8 @@ const FilesPage = lazy(() => import('@/pages/FilesPage'))
 const TestsHome = lazy(() => import('@/pages/tests/TestsHome'))
 const ListeningHome = lazy(() => import('@/pages/listening/ListeningHome'))
 const ListeningPlayer = lazy(() => import('@/pages/listening/ListeningPlayer'))
+const ReadingHome = lazy(() => import('@/pages/reading/ReadingHome'))
+const ReadingPassage = lazy(() => import('@/pages/reading/ReadingPassage'))
 
 const soon = (title: string, stage: number) => <ComingSoon title={title} stage={stage} />
 
@@ -33,7 +35,8 @@ const router = createBrowserRouter([
       { path: 'tests', element: <TestsHome /> },
       { path: 'listening', element: <ListeningHome /> },
       { path: 'listening/:id', element: <ListeningPlayer /> },
-      { path: 'reading/*', element: soon('Reading', 6) },
+      { path: 'reading', element: <ReadingHome /> },
+      { path: 'reading/:lesson/:index', element: <ReadingPassage /> },
       { path: 'murphy/*', element: soon('Murphy', 7) },
       { path: 'presentation/*', element: soon('Presentation', 8) },
       { path: 'settings', element: <Settings /> },

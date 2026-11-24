@@ -25,6 +25,7 @@ function getAi() {
 export class AiUserError extends Error {}
 
 const isBusy = (m: string) => /\[(500|503)|high demand|overloaded|UNAVAILABLE|timed? ?out|aborted/i.test(m)
+const isRateLimit = (m: string) => /\[429|RESOURCE_EXHAUSTED|rate.?limit|exceeded your current quota|too many requests/i.test(m)
 const isMissingModel = (m: string) => /no longer available|not found for API|\[404/i.test(m)
 
 function humanize(err: unknown): AiUserError {
@@ -60,6 +61,10 @@ export async function generateJson<T>(opts: {
   temperature?: number
   /** default: smart */
   tier?: AiTier
+  /** So'rov vaqt chegarasi (ms), default 120 s */
+  timeoutMs?: number
+  /** Javob uzunligi chegarasi (tokenlar) — model "aylanib qolsa" to'xtatadi */
+  maxOutputTokens?: number
 }): Promise<T> {
   const parts = Array.isArray(opts.prompt) ? opts.prompt : [opts.prompt]
   let lastErr: unknown
@@ -73,10 +78,12 @@ export async function generateJson<T>(opts: {
           responseMimeType: 'application/json',
           responseSchema: opts.schema,
           temperature: opts.temperature ?? 0.4,
+          ...(opts.maxOutputTokens ? { maxOutputTokens: opts.maxOutputTokens } : {}),
         },
       },
-      { timeout: TIMEOUT },
+      { timeout: opts.timeoutMs ?? TIMEOUT },
     )
+    let rateRetries = 0
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const res = await model.generateContent(parts)
@@ -89,11 +96,18 @@ export async function generateJson<T>(opts: {
       } catch (e) {
         lastErr = e
         const m = e instanceof Error ? e.message : String(e)
+        // Daqiqalik so'rov limiti (bepul reja) — biroz kutib, shu modelning o'zida qayta urinamiz
+        if (isRateLimit(m) && rateRetries < 3) {
+          rateRetries++
+          attempt--
+          await new Promise((r) => setTimeout(r, 6000 * rateRetries))
+          continue
+        }
         if (isBusy(m) && attempt === 0) {
           await new Promise((r) => setTimeout(r, 2500))
           continue
         }
-        if (isBusy(m) || isMissingModel(m)) break // keyingi (zaxira) modelga o'tamiz
+        if (isBusy(m) || isMissingModel(m) || isRateLimit(m)) break // keyingi (zaxira) modelga o'tamiz
         throw humanize(e)
       }
     }

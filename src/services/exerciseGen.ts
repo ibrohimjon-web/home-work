@@ -80,8 +80,51 @@ export async function generateExercises(opts: { prompt: string; tier?: AiTier })
     temperature: 0.7,
     tier: opts.tier ?? 'fast',
   })
-  const exercises = normalizeExercises(res).map((e) => ({ ...e, aiAnswers: true }))
+  const exercises = normalizeExercises(res).map((e) => ({ ...e, aiAnswers: true, origin: 'ai' as const }))
   if (!exercises.length) throw new Error("AI mashq tuza olmadi. \"Qayta yaratish\" ni bosing.")
+  return { exercises, createdAt: Date.now() }
+}
+
+/**
+ * Bir nechta mashqni parallel, alohida kichik so'rovlar bilan tuzish — tezroq va ishonchliroq.
+ * Har bir task bitta mashq turini tasvirlaydi; natijalar tartib bilan birlashtiriladi.
+ */
+export async function generateExercisesParallel(opts: { context: string; tasks: string[]; tier?: AiTier }): Promise<ExerciseSet> {
+  const one = (task: string, temperature: number) =>
+    generateJson<{ exercises: Exercise[] }>({
+      schema: exerciseSchema,
+      system: `Sen tajribali ingliz tili o'qituvchisisan. O'quvchi uchun interaktiv mashq tuzasan.\n${EXERCISE_RULES}`,
+      prompt: `Faqat BITTA mashq tuz: ${task}\n\n${opts.context}`,
+      temperature,
+      tier: opts.tier ?? 'fast',
+      maxOutputTokens: 2500,
+      timeoutMs: 60_000,
+    }).then((r) => {
+      if (!normalizeExercises(r).length) throw new Error("Bo'sh mashq")
+      return r
+    })
+  // Bir vaqtda ko'pi bilan 2 ta so'rov (bepul rejaning daqiqalik limiti uchun).
+  // Model ba'zan "aylanib qoladi" (JSON chala) — bir marta pastroq temperatura bilan qayta so'raymiz.
+  const results: PromiseSettledResult<{ exercises: Exercise[] }>[] = new Array(opts.tasks.length)
+  let next = 0
+  const worker = async () => {
+    while (next < opts.tasks.length) {
+      const i = next++
+      const task = opts.tasks[i]
+      results[i] = await one(task, 0.6)
+        .catch(() => one(task, 0.2))
+        .then(
+          (value) => ({ status: 'fulfilled', value }) as const,
+          (reason) => ({ status: 'rejected', reason }) as const,
+        )
+    }
+  }
+  await Promise.all([worker(), worker()])
+  const exercises = results.flatMap((r) => (r.status === 'fulfilled' ? normalizeExercises(r.value).slice(0, 1) : [])).map((e) => ({ ...e, aiAnswers: true, origin: 'ai' as const }))
+  if (!exercises.length) {
+    const err = results.find((r) => r.status === 'rejected') as PromiseRejectedResult | undefined
+    throw err?.reason instanceof Error ? err.reason : new Error('AI mashq tuza olmadi. "Qayta yaratish" ni bosing.')
+  }
   return { exercises, createdAt: Date.now() }
 }
 

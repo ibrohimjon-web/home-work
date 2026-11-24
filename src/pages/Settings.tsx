@@ -17,6 +17,8 @@ const NAMES: Record<string, string> = {
   testSentences: 'Test gaplari (AI)',
   listening: 'Listening (matnlar)',
   recent: 'Davom ettirish',
+  readings: 'Reading matnlari',
+  wordLookups: "So'z tarjimalari (AI)",
   meta: 'Xizmat ma’lumotlari',
 }
 

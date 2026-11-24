@@ -80,8 +80,12 @@ export default function LessonPage() {
         <Block icon={BookOpenText} title="Reading" to={`/reading${q}`}>
           {lesson.readingPassages.length ? (
             <ol className="list-decimal space-y-1 pl-5">
-              {lesson.readingPassages.map((p) => (
-                <li key={p}>{p}</li>
+              {lesson.readingPassages.map((p, i) => (
+                <li key={p}>
+                  <Link to={`/reading/${lesson.number}/${i + 1}`} className="hover:text-brand-600 hover:underline">
+                    {p}
+                  </Link>
+                </li>
               ))}
             </ol>
           ) : (
