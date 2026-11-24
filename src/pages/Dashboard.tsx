@@ -4,6 +4,7 @@ import { BookA, ClipboardCheck, GraduationCap, Library, PlayCircle, Search } fro
 import { useApp } from '@/context/AppProvider'
 import { LessonCard } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
+import { useDefinitions } from '@/services/definitions'
 
 function Stat({ icon: Icon, label, value, to }: { icon: typeof BookA; label: string; value: string | number; to: string }) {
   return (
@@ -21,6 +22,12 @@ function Stat({ icon: Icon, label, value, to }: { icon: typeof BookA; label: str
 
 export default function Dashboard() {
   const { lessons } = useApp()
+  const { items: defs } = useDefinitions()
+  const defCount = useMemo(() => {
+    const m = new Map<number, number>()
+    defs.forEach((d) => m.set(d.lesson, (m.get(d.lesson) ?? 0) + 1))
+    return m
+  }, [defs])
   const [q, setQ] = useState('')
 
   const filtered = useMemo(() => {
@@ -30,6 +37,7 @@ export default function Dashboard() {
       (l) =>
         String(l.number) === s ||
         l.title.toLowerCase().includes(s) ||
+        (l.topic ?? '').toLowerCase().includes(s) ||
         l.readingPassages.some((p) => p.toLowerCase().includes(s)) ||
         l.murphyUnits.map(String).includes(s.replace(/^unit\s*/, '')),
     )
@@ -41,7 +49,7 @@ export default function Dashboard() {
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat icon={GraduationCap} label="Lessonlar" value={lessons.length || '—'} to="/" />
-        <Stat icon={BookA} label="Definitions so'zlari" value={0} to="/definitions" />
+        <Stat icon={BookA} label="Definitions so'zlari" value={defs.length} to="/definitions" />
         <Stat icon={Library} label="Destination so'zlari" value={1249} to="/destination" />
         <Stat icon={ClipboardCheck} label="Ishlangan testlar" value={0} to="/tests" />
       </section>
@@ -66,7 +74,7 @@ export default function Dashboard() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((l) => (
-            <LessonCard key={l.id} lesson={l} />
+            <LessonCard key={l.id} lesson={l} counts={{ definitions: defCount.get(l.number) }} />
           ))}
         </div>
         {lessons.length > 0 && filtered.length === 0 && (

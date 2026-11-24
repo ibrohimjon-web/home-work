@@ -71,7 +71,10 @@ export function LessonCard({ lesson, counts = {} }: { lesson: Lesson; counts?: L
             {lesson.number}
           </div>
           <div>
-            <div className="font-semibold group-hover:text-brand-700 dark:group-hover:text-brand-300">{lesson.title}</div>
+            <div className="font-semibold group-hover:text-brand-700 dark:group-hover:text-brand-300">
+              {lesson.title}
+              {lesson.topic && <span className="font-normal text-slate-500"> · {lesson.topic}</span>}
+            </div>
             <div className="flex flex-wrap gap-1 pt-0.5">
               <NoteBadge note={lesson.note} />
               <MiniTestBadges lesson={lesson} />

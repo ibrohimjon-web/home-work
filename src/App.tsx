@@ -5,6 +5,10 @@ import Dashboard from '@/pages/Dashboard'
 import ComingSoon from '@/pages/ComingSoon'
 
 const LessonPage = lazy(() => import('@/pages/LessonPage'))
+const DefinitionsHome = lazy(() => import('@/pages/definitions/DefinitionsHome'))
+const DefinitionsAdd = lazy(() => import('@/pages/definitions/DefinitionsAdd'))
+const DefinitionsLesson = lazy(() => import('@/pages/definitions/DefinitionsLesson'))
+const Settings = lazy(() => import('@/pages/Settings'))
 
 const soon = (title: string, stage: number) => <ComingSoon title={title} stage={stage} />
 
@@ -14,14 +18,16 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
       { path: 'lessons/:id', element: <LessonPage /> },
-      { path: 'definitions/*', element: soon('Definitions', 2) },
+      { path: 'definitions', element: <DefinitionsHome /> },
+      { path: 'definitions/add', element: <DefinitionsAdd /> },
+      { path: 'definitions/lesson/:n', element: <DefinitionsLesson /> },
       { path: 'destination/*', element: soon('Destination', 3) },
       { path: 'tests/*', element: soon('Testlar', 4) },
       { path: 'listening/*', element: soon('Listening', 5) },
       { path: 'reading/*', element: soon('Reading', 6) },
       { path: 'murphy/*', element: soon('Murphy', 7) },
       { path: 'presentation/*', element: soon('Presentation', 8) },
-      { path: 'settings', element: soon('Sozlamalar va zaxira', 2) },
+      { path: 'settings', element: <Settings /> },
       { path: '*', element: soon('Sahifa topilmadi', 1) },
     ],
   },

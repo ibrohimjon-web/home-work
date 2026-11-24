@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { useApp } from '@/context/AppProvider'
 import { MiniTestBadges, NoteBadge, unitRange } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
+import { useDefinitions } from '@/services/definitions'
 
 function Block({ icon: Icon, title, to, children }: { icon: typeof BookA; title: string; to: string; children: ReactNode }) {
   return (
@@ -26,6 +27,8 @@ export default function LessonPage() {
   const { id } = useParams()
   const { lessons } = useApp()
   const lesson = lessons.find((l) => l.id === id)
+  const { items: allDefs } = useDefinitions()
+  const defs = allDefs.filter((d) => d.lesson === lesson?.number)
 
   if (!lesson)
     return (
@@ -44,7 +47,7 @@ export default function LessonPage() {
         <ArrowLeft size={16} /> Lessonlar
       </Link>
       <PageHeader
-        title={lesson.title}
+        title={lesson.topic ? `${lesson.title} · ${lesson.topic}` : lesson.title}
         subtitle={
           <span className="flex flex-wrap gap-1.5">
             <NoteBadge note={lesson.note} />
@@ -83,8 +86,17 @@ export default function LessonPage() {
           )}
         </Block>
 
-        <Block icon={BookA} title="Definitions" to={`/definitions${q}`}>
-          <p className="text-slate-500">Hali so'z qo'shilmagan.</p>
+        <Block icon={BookA} title={`Definitions (${defs.length})`} to={`/definitions${q}`}>
+          {defs.length ? (
+            <p className="line-clamp-3">{defs.map((d) => d.word).join(' · ')}</p>
+          ) : (
+            <p className="text-slate-500">
+              Hali so'z qo'shilmagan.{' '}
+              <Link className="text-brand-600 hover:underline" to={`/definitions/add?lesson=${lesson.number}`}>
+                Qo'shish
+              </Link>
+            </p>
+          )}
         </Block>
 
         <Block icon={Headphones} title="Listening" to={`/listening${q}`}>

@@ -18,7 +18,11 @@ function humanize(err: unknown): AiUserError {
   if (err instanceof AIError) {
     if (/quota|429|RESOURCE_EXHAUSTED/i.test(msg))
       return new AiUserError("AI so'rovlar limiti tugadi. Birozdan keyin qayta urinib ko'ring.")
-    if (/app.?check|attestation|403/i.test(msg))
+    if (/permission denied on the service|API_NOT_ENABLED|SERVICE_DISABLED|has not been used/i.test(msg))
+      return new AiUserError(
+        "AI hali yoqilmagan. Firebase Console → AI services → AI Logic → Get started → Gemini Developer API ni yoqing.",
+      )
+    if (/app.?check|attestation/i.test(msg))
       return new AiUserError("App Check tekshiruvidan o'tmadi. README'dagi App Check bo'limini tekshiring.")
     if (/SAFETY|blocked/i.test(msg)) return new AiUserError("AI bu so'rovga javob bermadi (xavfsizlik filtri).")
   }

@@ -8,6 +8,20 @@ export interface Lesson {
   readingPassages: string[]
   readingMiniTest: string | null
   destinationUnits: number[] // qo'lda biriktiriladi
+  topic?: string // Definitions uchun lesson nomi
+}
+
+export interface DefinitionInput {
+  word: string
+  wordTranslation: string
+  definition: string
+  definitionTranslation: string
+}
+
+export interface Definition extends DefinitionInput {
+  id: string
+  lesson: number
+  createdAt: number
 }
 
 export type DestinationSectionTitle =
