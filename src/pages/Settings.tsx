@@ -12,6 +12,7 @@ const NAMES: Record<string, string> = {
   definitions: 'Definitions',
   destinationUnits: 'Destination unitlari',
   destinationWords: "Destination so'zlari",
+  destinationExercises: 'Destination mashqlari',
   meta: 'Xizmat ma’lumotlari',
 }
 
@@ -94,7 +95,7 @@ export default function Settings() {
         </h2>
         <p className="text-sm text-slate-500">
           Hamma ma'lumot (lessonlar, Definitions, Destination va keyingi bo'limlar) bitta JSON faylga saqlanadi. Shu faylni keyin qaytadan tiklash
-          mumkin.
+          mumkin. Yuklangan fayllar (PDF, audio, rasm) hajmi katta bo'lgani uchun zaxiraga kirmaydi.
         </p>
         <div className="flex flex-wrap gap-2">
           <button className="btn-primary" onClick={doExport} disabled={!!busy || !isFirebaseConfigured}>

@@ -9,6 +9,9 @@ const DefinitionsHome = lazy(() => import('@/pages/definitions/DefinitionsHome')
 const DefinitionsAdd = lazy(() => import('@/pages/definitions/DefinitionsAdd'))
 const DefinitionsLesson = lazy(() => import('@/pages/definitions/DefinitionsLesson'))
 const Settings = lazy(() => import('@/pages/Settings'))
+const DestinationHome = lazy(() => import('@/pages/destination/DestinationHome'))
+const DestinationUnit = lazy(() => import('@/pages/destination/DestinationUnit'))
+const FilesPage = lazy(() => import('@/pages/FilesPage'))
 
 const soon = (title: string, stage: number) => <ComingSoon title={title} stage={stage} />
 
@@ -21,7 +24,9 @@ const router = createBrowserRouter([
       { path: 'definitions', element: <DefinitionsHome /> },
       { path: 'definitions/add', element: <DefinitionsAdd /> },
       { path: 'definitions/lesson/:n', element: <DefinitionsLesson /> },
-      { path: 'destination/*', element: soon('Destination', 3) },
+      { path: 'destination', element: <DestinationHome /> },
+      { path: 'destination/unit/:u', element: <DestinationUnit /> },
+      { path: 'files', element: <FilesPage /> },
       { path: 'tests/*', element: soon('Testlar', 4) },
       { path: 'listening/*', element: soon('Listening', 5) },
       { path: 'reading/*', element: soon('Reading', 6) },

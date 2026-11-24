@@ -5,6 +5,7 @@ import { useApp } from '@/context/AppProvider'
 import { LessonCard } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
 import { useDefinitions } from '@/services/definitions'
+import { useDestinationWords } from '@/services/destination'
 
 function Stat({ icon: Icon, label, value, to }: { icon: typeof BookA; label: string; value: string | number; to: string }) {
   return (
@@ -23,6 +24,7 @@ function Stat({ icon: Icon, label, value, to }: { icon: typeof BookA; label: str
 export default function Dashboard() {
   const { lessons } = useApp()
   const { items: defs } = useDefinitions()
+  const { items: destWords } = useDestinationWords()
   const defCount = useMemo(() => {
     const m = new Map<number, number>()
     defs.forEach((d) => m.set(d.lesson, (m.get(d.lesson) ?? 0) + 1))
@@ -50,7 +52,7 @@ export default function Dashboard() {
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat icon={GraduationCap} label="Lessonlar" value={lessons.length || '—'} to="/" />
         <Stat icon={BookA} label="Definitions so'zlari" value={defs.length} to="/definitions" />
-        <Stat icon={Library} label="Destination so'zlari" value={1249} to="/destination" />
+        <Stat icon={Library} label="Destination so'zlari" value={destWords.length || 1249} to="/destination" />
         <Stat icon={ClipboardCheck} label="Ishlangan testlar" value={0} to="/tests" />
       </section>
 

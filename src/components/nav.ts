@@ -2,6 +2,7 @@ import {
   BookA,
   BookOpenText,
   ClipboardCheck,
+  FolderOpen,
   GraduationCap,
   Headphones,
   House,
@@ -27,4 +28,5 @@ export const NAV: NavItem[] = [
   { to: '/murphy', label: 'Murphy', icon: GraduationCap },
   { to: '/destination', label: 'Destination', icon: Library },
   { to: '/reading', label: 'Reading', icon: BookOpenText, primary: true },
+  { to: '/files', label: 'Kerakli fayllar', icon: FolderOpen },
 ]

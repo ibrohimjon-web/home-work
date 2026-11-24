@@ -109,7 +109,13 @@ export default function LessonPage() {
 
         <Block icon={Library} title="Destination" to="/destination">
           {lesson.destinationUnits.length ? (
-            <p>Units {lesson.destinationUnits.join(', ')}</p>
+            <div className="flex flex-wrap gap-2">
+              {[...lesson.destinationUnits].sort((a, b) => a - b).map((u) => (
+                <Link key={u} to={`/destination/unit/${u}`} className="btn-outline !px-3 !py-1.5">
+                  Unit {u}
+                </Link>
+              ))}
+            </div>
           ) : (
             <p className="text-slate-500">Destination unit biriktirilmagan (Destination bo'limida biriktiriladi).</p>
           )}

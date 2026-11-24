@@ -15,7 +15,8 @@ export function StatusBanner() {
       </div>
     )
 
-  if (status === 'loading' || status === 'seeding')
+  // Oddiy ochilishda (seed allaqachon bajarilgan) banner ko'rsatilmaydi — faqat birinchi yuklashda
+  if ((status === 'loading' || status === 'seeding') && seedProgress)
     return (
       <div className="flex items-center gap-2 border-b border-brand-100 bg-brand-50 px-4 py-2 text-sm text-brand-800 md:px-8 dark:border-brand-900 dark:bg-brand-950/40 dark:text-brand-200">
         <Loader2 size={16} className="animate-spin" />
