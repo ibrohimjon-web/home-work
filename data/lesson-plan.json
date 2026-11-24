@@ -1,0 +1,392 @@
+{
+  "course": "Level 4",
+  "lessons": [
+    {
+      "lesson": 1,
+      "note": null,
+      "murphyUnits": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "murphyMiniTest": null,
+      "readingPassages": [
+        "Beautiful Natural Places — Guess Where?"
+      ],
+      "readingMiniTest": null
+    },
+    {
+      "lesson": 2,
+      "note": null,
+      "murphyUnits": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "murphyMiniTest": "MT 1",
+      "readingPassages": [
+        "The Japanese Kimono"
+      ],
+      "readingMiniTest": "Mini test 1"
+    },
+    {
+      "lesson": 3,
+      "note": null,
+      "murphyUnits": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "murphyMiniTest": "MT 2",
+      "readingPassages": [
+        "Interesting Dining Manners in Different Cultures"
+      ],
+      "readingMiniTest": "Mini test 2"
+    },
+    {
+      "lesson": 4,
+      "note": null,
+      "murphyUnits": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "murphyMiniTest": "MT 3",
+      "readingPassages": [
+        "Dogs - Our Loyal Friends"
+      ],
+      "readingMiniTest": "Mini test 3"
+    },
+    {
+      "lesson": 5,
+      "note": null,
+      "murphyUnits": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "murphyMiniTest": "MT 4",
+      "readingPassages": [
+        "The World's Most Beautiful Natural Wonders"
+      ],
+      "readingMiniTest": "Mini test 4"
+    },
+    {
+      "lesson": 6,
+      "note": null,
+      "murphyUnits": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "murphyMiniTest": "MT 5",
+      "readingPassages": [
+        "Interesting Traditional Marriage Customs around the World"
+      ],
+      "readingMiniTest": "Mini test 5"
+    },
+    {
+      "lesson": 7,
+      "note": null,
+      "murphyUnits": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "murphyMiniTest": "MT 6",
+      "readingPassages": [
+        "Summer Solstice"
+      ],
+      "readingMiniTest": "Mini test 6"
+    },
+    {
+      "lesson": 8,
+      "note": null,
+      "murphyUnits": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "murphyMiniTest": "MT 7",
+      "readingPassages": [
+        "Bitcoin - The Currency of the Future"
+      ],
+      "readingMiniTest": "Mini test 7"
+    },
+    {
+      "lesson": 9,
+      "note": null,
+      "murphyUnits": [
+        41,
+        42,
+        43,
+        44,
+        46
+      ],
+      "murphyMiniTest": "MT 8",
+      "readingPassages": [
+        "Canada - Fun & Interesting facts about the \"Great White North!\""
+      ],
+      "readingMiniTest": "Mini test 8"
+    },
+    {
+      "lesson": 10,
+      "note": null,
+      "murphyUnits": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "murphyMiniTest": "MT 9",
+      "readingPassages": [
+        "A Guide to South American Cuisine"
+      ],
+      "readingMiniTest": "Mini test 9"
+    },
+    {
+      "lesson": 11,
+      "note": null,
+      "murphyUnits": [
+        52,
+        61,
+        69,
+        70,
+        71
+      ],
+      "murphyMiniTest": "MT 10",
+      "readingPassages": [
+        "Why you shouldn't be afraid of flying!"
+      ],
+      "readingMiniTest": "Mini test 10"
+    },
+    {
+      "lesson": 12,
+      "note": null,
+      "murphyUnits": [
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "murphyMiniTest": "MT 11",
+      "readingPassages": [],
+      "readingMiniTest": "Mini test 11",
+      "readingNote": "REVISION 1-11"
+    },
+    {
+      "lesson": 13,
+      "note": "FAKE FINAL",
+      "murphyUnits": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "murphyMiniTest": null,
+      "readingPassages": [
+        "A Brief History of the Olympics",
+        "The origins and meaning of Thanksgiving"
+      ],
+      "readingMiniTest": null
+    },
+    {
+      "lesson": 14,
+      "note": null,
+      "murphyUnits": [
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "murphyMiniTest": "MT 13",
+      "readingPassages": [
+        "Why Learning English is Essential in Today's Globalised World",
+        "5 places you need to visit in Europe"
+      ],
+      "readingMiniTest": "Mini test 13"
+    },
+    {
+      "lesson": 15,
+      "note": null,
+      "murphyUnits": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "murphyMiniTest": "MT 14",
+      "readingPassages": [
+        "10 Unusual Foods People Eat in Europe",
+        "What is Brexit and What Does a Leave Vote Mean?"
+      ],
+      "readingMiniTest": "Mini test 14"
+    },
+    {
+      "lesson": 16,
+      "note": null,
+      "murphyUnits": [
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "murphyMiniTest": "MT 15",
+      "readingPassages": [
+        "The History Of Time",
+        "The Domestication of Cats"
+      ],
+      "readingMiniTest": "Mini test 15"
+    },
+    {
+      "lesson": 17,
+      "note": null,
+      "murphyUnits": [
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "murphyMiniTest": "MT 16",
+      "readingPassages": [
+        "High tech, high yields? The Kenyan farmers deploying AI to increase productivity",
+        "Hard-hitting warning labels should be on everyday food, say campaigners"
+      ],
+      "readingMiniTest": "Mini test 16"
+    },
+    {
+      "lesson": 18,
+      "note": null,
+      "murphyUnits": [
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "murphyMiniTest": "MT 17",
+      "readingPassages": [
+        "The Secrets of the Deep Ocean"
+      ],
+      "readingMiniTest": "Mini test 17"
+    },
+    {
+      "lesson": 19,
+      "note": null,
+      "murphyUnits": [
+        107,
+        108,
+        111,
+        119,
+        120
+      ],
+      "murphyMiniTest": "MT 18",
+      "readingPassages": [
+        "The Impact of Climate Change on Our Planet",
+        "Scientists Propose Lunar Storage"
+      ],
+      "readingMiniTest": "Mini test 18"
+    },
+    {
+      "lesson": 20,
+      "note": null,
+      "murphyUnits": [
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "murphyMiniTest": "MT 19",
+      "readingPassages": [
+        "Donald Trump shot at during rally",
+        "Tokyo's old fish market area to be redeveloped"
+      ],
+      "readingMiniTest": "Mini test 19"
+    },
+    {
+      "lesson": 21,
+      "note": null,
+      "murphyUnits": [
+        126,
+        127,
+        128
+      ],
+      "murphyMiniTest": "MT 20",
+      "readingPassages": [
+        "Wildlife Park Bans Koala Cuddles",
+        "Tasmania offers 'odd jobs' for tourists",
+        "Fans come to Germany for Euro 2024"
+      ],
+      "readingMiniTest": "Mini test 20"
+    },
+    {
+      "lesson": 22,
+      "note": "REVISION (Murphy)",
+      "murphyUnits": [],
+      "murphyMiniTest": "MT 21",
+      "readingPassages": [
+        "Workers Take 'Workations' – In Secret",
+        "Mexican Man Dies of Bird Flu",
+        "SpaceX Starship makes breakthrough ocean landing"
+      ],
+      "readingMiniTest": "Mini test 21"
+    },
+    {
+      "lesson": 23,
+      "note": "REVISION (Murphy)",
+      "murphyUnits": [],
+      "murphyMiniTest": "MT 22",
+      "readingPassages": [
+        "New York couple find safe containing $100k in lake",
+        "How Rain Can Make You Happier and Healthier",
+        "New EU Rules Make Fixing Devices Easier"
+      ],
+      "readingMiniTest": "Mini test 22"
+    },
+    {
+      "lesson": 24,
+      "note": "REVISION (Murphy)",
+      "murphyUnits": [],
+      "murphyMiniTest": "MT 23",
+      "readingPassages": [
+        "Northern lights seen over Europe, the US and across the hemisphere",
+        "Japan blocks iconic Mt Fuji view to deter tourists",
+        "Biden announces 100% tariff on Chinese-made electric vehicles"
+      ],
+      "readingMiniTest": "Mini test 23"
+    },
+    {
+      "lesson": 25,
+      "note": "REVISION (Murphy)",
+      "murphyUnits": [],
+      "murphyMiniTest": "MT 24",
+      "readingPassages": [],
+      "readingMiniTest": "Mini test 24",
+      "readingNote": "Rasmda ko'rinmadi — qo'lda kiritiladi"
+    }
+  ]
+}

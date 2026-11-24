@@ -1,0 +1,108 @@
+import { Link, useParams } from 'react-router'
+import { ArrowLeft, BookA, BookOpenText, GraduationCap, Headphones, Library, Presentation } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { useApp } from '@/context/AppProvider'
+import { MiniTestBadges, NoteBadge, unitRange } from '@/components/LessonCard'
+import { PageHeader } from '@/components/PageHeader'
+
+function Block({ icon: Icon, title, to, children }: { icon: typeof BookA; title: string; to: string; children: ReactNode }) {
+  return (
+    <section className="card p-5">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="flex items-center gap-2 font-semibold">
+          <Icon size={18} className="text-brand-500" />
+          {title}
+        </h2>
+        <Link to={to} className="text-sm text-brand-600 hover:underline dark:text-brand-400">
+          Bo'limga o'tish →
+        </Link>
+      </div>
+      <div className="text-sm">{children}</div>
+    </section>
+  )
+}
+
+export default function LessonPage() {
+  const { id } = useParams()
+  const { lessons } = useApp()
+  const lesson = lessons.find((l) => l.id === id)
+
+  if (!lesson)
+    return (
+      <div className="py-16 text-center text-slate-500">
+        {lessons.length ? 'Lesson topilmadi.' : 'Yuklanmoqda…'}{' '}
+        <Link to="/" className="text-brand-600">
+          Bosh sahifa
+        </Link>
+      </div>
+    )
+
+  const q = `?lesson=${lesson.number}`
+  return (
+    <div className="space-y-6">
+      <Link to="/" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+        <ArrowLeft size={16} /> Lessonlar
+      </Link>
+      <PageHeader
+        title={lesson.title}
+        subtitle={
+          <span className="flex flex-wrap gap-1.5">
+            <NoteBadge note={lesson.note} />
+            <MiniTestBadges lesson={lesson} />
+          </span>
+        }
+      />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Block icon={GraduationCap} title="Murphy" to={`/murphy${q}`}>
+          {lesson.murphyUnits.length ? (
+            <>
+              <p className="mb-3 text-slate-500">Units {unitRange(lesson.murphyUnits)}</p>
+              <div className="flex flex-wrap gap-2">
+                {lesson.murphyUnits.map((u) => (
+                  <Link key={u} to={`/murphy/unit/${u}`} className="btn-outline !px-3 !py-1.5">
+                    Unit {u}
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p className="text-slate-500">Bu lesson — Murphy bo'yicha takrorlash (REVISION).</p>
+          )}
+        </Block>
+
+        <Block icon={BookOpenText} title="Reading" to={`/reading${q}`}>
+          {lesson.readingPassages.length ? (
+            <ol className="list-decimal space-y-1 pl-5">
+              {lesson.readingPassages.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ol>
+          ) : (
+            <p className="text-slate-500">Bu lessonda reading matni yo'q.</p>
+          )}
+        </Block>
+
+        <Block icon={BookA} title="Definitions" to={`/definitions${q}`}>
+          <p className="text-slate-500">Hali so'z qo'shilmagan.</p>
+        </Block>
+
+        <Block icon={Headphones} title="Listening" to={`/listening${q}`}>
+          <p className="text-slate-500">Hali audio yuklanmagan.</p>
+        </Block>
+
+        <Block icon={Presentation} title="Presentation" to={`/presentation${q}`}>
+          <p className="text-slate-500">Hali taqdimot yo'q.</p>
+        </Block>
+
+        <Block icon={Library} title="Destination" to="/destination">
+          {lesson.destinationUnits.length ? (
+            <p>Units {lesson.destinationUnits.join(', ')}</p>
+          ) : (
+            <p className="text-slate-500">Destination unit biriktirilmagan (Destination bo'limida biriktiriladi).</p>
+          )}
+        </Block>
+      </div>
+    </div>
+  )
+}
