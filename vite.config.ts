@@ -8,6 +8,9 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 1200 },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    // Loyiha OneDrive ichida: Rolldown resolver'i realpath qilganda node_modules'ni topa olmay qoladi.
+    // Symlink ishlatmaymiz, shuning uchun yo'llarni o'zgartirmasdan qoldiramiz.
+    preserveSymlinks: true,
   },
   plugins: [
     react(),
