@@ -32,7 +32,7 @@ export const exerciseSchema = Schema.object({
 })
 
 export const EXERCISE_RULES = `Mashq qoidalari:
-- kind="gap": prompt ichida aynan bitta "_____" bo'lsin, answer — o'sha joyga yoziladigan so'z/ibora (gapdagi to'g'ri shaklda). Kerak bo'lsa wordBank ber.
+- kind="gap": prompt ichida "_____" bo'sh joy(lar); answer — o'sha joyga yoziladigan so'z/ibora. Bir nechta bo'sh joy bo'lsa answer qismlari "|" bilan ajratiladi ("is working|isn't"). alternatives — boshqa to'g'ri variantlar (masalan qisqartmali shakl: "isn't" / "is not"). Kerak bo'lsa wordBank ber.
 - kind="choice": HAR BIR item'da albatta 4 ta options bo'lsin (1 to'g'ri + 3 chalg'ituvchi), answer — options dan biri (aynan bir xil matn).
 - kind="truefalse": answer faqat "True" yoki "False".
 - kind="match": har item'da prompt (chap tomon) va answer (o'ng tomon) — juftliklar; 5-8 ta.

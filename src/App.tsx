@@ -17,6 +17,8 @@ const ListeningHome = lazy(() => import('@/pages/listening/ListeningHome'))
 const ListeningPlayer = lazy(() => import('@/pages/listening/ListeningPlayer'))
 const ReadingHome = lazy(() => import('@/pages/reading/ReadingHome'))
 const ReadingPassage = lazy(() => import('@/pages/reading/ReadingPassage'))
+const MurphyHome = lazy(() => import('@/pages/murphy/MurphyHome'))
+const MurphyUnitPage = lazy(() => import('@/pages/murphy/MurphyUnitPage'))
 
 const soon = (title: string, stage: number) => <ComingSoon title={title} stage={stage} />
 
@@ -37,7 +39,8 @@ const router = createBrowserRouter([
       { path: 'listening/:id', element: <ListeningPlayer /> },
       { path: 'reading', element: <ReadingHome /> },
       { path: 'reading/:lesson/:index', element: <ReadingPassage /> },
-      { path: 'murphy/*', element: soon('Murphy', 7) },
+      { path: 'murphy', element: <MurphyHome /> },
+      { path: 'murphy/unit/:n', element: <MurphyUnitPage /> },
       { path: 'presentation/*', element: soon('Presentation', 8) },
       { path: 'settings', element: <Settings /> },
       { path: '*', element: soon('Sahifa topilmadi', 1) },

@@ -19,6 +19,9 @@ const NAMES: Record<string, string> = {
   recent: 'Davom ettirish',
   readings: 'Reading matnlari',
   wordLookups: "So'z tarjimalari (AI)",
+  murphyUnits: 'Murphy unitlari',
+  murphyProgress: 'Murphy progress',
+  murphyVideos: 'Murphy videolari',
   meta: 'Xizmat ma’lumotlari',
 }
 

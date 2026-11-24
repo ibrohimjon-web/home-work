@@ -124,3 +124,23 @@ src/
 | `npm run build` | Tekshiruv + production build |
 | `npm run icons` | `public/logo.svg` dan favicon va PWA ikonkalarini qayta yaratish |
 | `npm run deploy` | Build + Firebase Hosting'ga deploy |
+
+## Murphy (English Grammar in Use) — bir martalik import
+
+Kitob PDF'i unitlarga bir marta, kompyuterda ajratiladi. Natija `data/murphy/unit-XXX.json` ga yoziladi va darhol Firestore'ga (`users/me/murphyUnits`) ham yoziladi.
+Sahifa rasmlari `data/murphy/pages/` ga saqlanadi (git'ga kirmaydi).
+
+```powershell
+npm run murphy -- --check                 # PDF'ni tekshirish: matn qatlami, Key to Exercises
+npm run murphy                            # lesson-plan.json dagi unitlar (1–128)
+npm run murphy -- --units 1-5,12          # tanlangan unitlar
+npm run murphy -- --all                   # 1–145
+npm run murphy -- --force --units 7       # tayyor unitni qayta ishlash
+npm run murphy -- --seed                  # tayyor JSON'larni Firestore'ga qayta yozish (AI'siz)
+```
+
+- Har unit uchun Gemini chap (tushuntirish) va o'ng (mashqlar) sahifa rasmlarini, matn qatlamini va kitob oxiridagi **Key to Exercises** dan shu unit javoblarini oladi.
+- Tayyor unitlar qayta ishlanmaydi: skript to'xtab qolsa, qayta ishga tushiring — xato bo'lganlari qayta urinib ko'riladi.
+- Skript App Check debug token (`VITE_FIREBASE_APPCHECK_DEBUG`) orqali ishlaydi.
+- PDF yo'li: `--pdf "C:\...\English Grammar in Use 4th edition- Raymond Murphy.pdf"` yoki `MURPHY_PDF` muhit o'zgaruvchisi.
+- Ilovada asl sahifani ko'rish uchun PDF'ni **Kerakli fayllar → Murphy** ga yuklang (30 MB, bir necha daqiqa).

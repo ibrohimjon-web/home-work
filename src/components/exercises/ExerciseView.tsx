@@ -13,11 +13,28 @@ export function normAnswer(s: string) {
     .trim()
 }
 
+/**
+ * Bir nechta bo'sh joyli gapda javob qismlari "|" bilan ajratiladi: "is working|isn't".
+ * Har bir qism alohida tekshiriladi; alternatives — xuddi shu formatdagi boshqa to'g'ri variantlar.
+ */
 export function isCorrect(item: ExerciseItem, given: string) {
+  const all = [item.answer, ...(item.alternatives ?? [])]
+  if (item.answer.includes('|')) {
+    const parts = given.split('|')
+    const n = item.answer.split('|').length
+    if (parts.length < n) return false
+    return Array.from({ length: n }, (_, k) => {
+      const g = normAnswer(parts[k] ?? '')
+      return !!g && all.some((a) => normAnswer(a.split('|')[k] ?? '') === g)
+    }).every(Boolean)
+  }
   const g = normAnswer(given)
   if (!g) return false
-  return [item.answer, ...(item.alternatives ?? [])].some((a) => normAnswer(a) === g)
+  return all.some((a) => normAnswer(a) === g)
 }
+
+/** Javobni ko'rsatish uchun: "a|b" → "a … b" */
+export const showAnswer = (a: string) => a.split('|').join(' … ')
 
 /** Deterministik aralashtirish (har renderda bir xil tartib) */
 function seededShuffle<T>(arr: T[], seed: number): T[] {
@@ -120,7 +137,7 @@ export function ExerciseView({
   const Correction = ({ i }: { i: number }) =>
     (checked && gradable && !results[i]) || revealed ? (
       <div className="mt-1 text-xs">
-        <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {items[i].answer}</span>
+        <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {showAnswer(items[i].answer)}</span>
         {items[i].explanation && <span className="text-slate-500"> — {items[i].explanation}</span>}
       </div>
     ) : null
@@ -267,14 +284,20 @@ export function ExerciseView({
   )
 }
 
-/** "She ___ to school." → gap ichida input */
+/** "She ___ to school." → gap ichida input. Bir nechta ___ bo'lsa — har biriga alohida input (qiymat "a|b") */
 function GapPrompt({ prompt, value, onChange, cls }: { prompt: string; value: string; onChange: (v: string) => void; cls: string }) {
   const parts = prompt.split(/_{2,}/)
-  const input = (
+  const blanks = Math.max(1, parts.length - 1)
+  const values = value.split('|')
+  const input = (k: number) => (
     <input
+      key={k}
       className={`mx-1 inline-block w-36 rounded-lg border border-slate-300 bg-white px-2 py-0.5 align-baseline outline-none focus:border-brand-500 dark:border-slate-600 dark:bg-slate-900 ${cls}`}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
+      value={values[k] ?? ''}
+      onChange={(e) => {
+        const next = Array.from({ length: blanks }, (_, j) => (j === k ? e.target.value.replace(/\|/g, '') : (values[j] ?? '')))
+        onChange(blanks > 1 ? next.join('|') : next[0])
+      }}
       autoCapitalize="off"
       autoCorrect="off"
       spellCheck={false}
@@ -283,14 +306,17 @@ function GapPrompt({ prompt, value, onChange, cls }: { prompt: string; value: st
   if (parts.length < 2)
     return (
       <p className="leading-8">
-        {prompt} {input}
+        {prompt} {input(0)}
       </p>
     )
   return (
     <p className="leading-8">
-      {parts[0]}
-      {input}
-      {parts.slice(1).join('_____')}
+      {parts.map((p, k) => (
+        <span key={k}>
+          {p}
+          {k < blanks && input(k)}
+        </span>
+      ))}
     </p>
   )
 }
