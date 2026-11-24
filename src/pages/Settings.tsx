@@ -13,6 +13,8 @@ const NAMES: Record<string, string> = {
   destinationUnits: 'Destination unitlari',
   destinationWords: "Destination so'zlari",
   destinationExercises: 'Destination mashqlari',
+  testResults: 'Test natijalari',
+  testSentences: 'Test gaplari (AI)',
   meta: 'Xizmat ma’lumotlari',
 }
 

@@ -6,6 +6,7 @@ import { LessonCard } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
 import { useDefinitions } from '@/services/definitions'
 import { useDestinationWords } from '@/services/destination'
+import { useTestResults } from '@/services/tests'
 
 function Stat({ icon: Icon, label, value, to }: { icon: typeof BookA; label: string; value: string | number; to: string }) {
   return (
@@ -25,6 +26,8 @@ export default function Dashboard() {
   const { lessons } = useApp()
   const { items: defs } = useDefinitions()
   const { items: destWords } = useDestinationWords()
+  const { items: tests } = useTestResults()
+  const avg = tests.length ? Math.round(tests.reduce((s, t) => s + t.percent, 0) / tests.length) : null
   const defCount = useMemo(() => {
     const m = new Map<number, number>()
     defs.forEach((d) => m.set(d.lesson, (m.get(d.lesson) ?? 0) + 1))
@@ -53,7 +56,7 @@ export default function Dashboard() {
         <Stat icon={GraduationCap} label="Lessonlar" value={lessons.length || '—'} to="/" />
         <Stat icon={BookA} label="Definitions so'zlari" value={defs.length} to="/definitions" />
         <Stat icon={Library} label="Destination so'zlari" value={destWords.length || 1249} to="/destination" />
-        <Stat icon={ClipboardCheck} label="Ishlangan testlar" value={0} to="/tests" />
+        <Stat icon={ClipboardCheck} label={avg !== null ? `Ishlangan testlar · o'rtacha ${avg}%` : 'Ishlangan testlar'} value={tests.length} to="/tests" />
       </section>
 
       <section className="card flex items-center gap-3 p-4 text-sm text-slate-500">

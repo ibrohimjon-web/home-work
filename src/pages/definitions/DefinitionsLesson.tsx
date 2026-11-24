@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, Check, Download, Layers, List, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
+import { ArrowLeft, Check, ClipboardCheck, Download, Layers, List, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Flashcards, type FlashcardItem } from '@/components/Flashcards'
 import { useApp } from '@/context/AppProvider'
@@ -106,6 +106,9 @@ export default function DefinitionsLesson() {
         subtitle={`${items.length} ta so'z`}
         actions={
           <>
+            <Link to={`/tests?lesson=${n}`} className="btn-outline">
+              <ClipboardCheck size={16} /> Test
+            </Link>
             <button className="btn-outline" onClick={() => setExportOpen(true)} disabled={!items.length}>
               <Download size={16} /> Yuklab olish
             </button>
