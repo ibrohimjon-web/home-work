@@ -15,6 +15,8 @@ const NAMES: Record<string, string> = {
   destinationExercises: 'Destination mashqlari',
   testResults: 'Test natijalari',
   testSentences: 'Test gaplari (AI)',
+  listening: 'Listening (matnlar)',
+  recent: 'Davom ettirish',
   meta: 'Xizmat ma’lumotlari',
 }
 

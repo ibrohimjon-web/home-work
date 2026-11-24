@@ -5,6 +5,7 @@ import { useApp } from '@/context/AppProvider'
 import { MiniTestBadges, NoteBadge, unitRange } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
 import { useDefinitions } from '@/services/definitions'
+import { fmtTime, useListening } from '@/services/listening'
 
 function Block({ icon: Icon, title, to, children }: { icon: typeof BookA; title: string; to: string; children: ReactNode }) {
   return (
@@ -29,6 +30,8 @@ export default function LessonPage() {
   const lesson = lessons.find((l) => l.id === id)
   const { items: allDefs } = useDefinitions()
   const defs = allDefs.filter((d) => d.lesson === lesson?.number)
+  const { items: allAudio } = useListening()
+  const audios = allAudio.filter((a) => a.lesson === lesson?.number)
 
   if (!lesson)
     return (
@@ -99,8 +102,21 @@ export default function LessonPage() {
           )}
         </Block>
 
-        <Block icon={Headphones} title="Listening" to={`/listening${q}`}>
-          <p className="text-slate-500">Hali audio yuklanmagan.</p>
+        <Block icon={Headphones} title={`Listening (${audios.length})`} to={`/listening${q}`}>
+          {audios.length ? (
+            <ul className="space-y-1">
+              {audios.map((a) => (
+                <li key={a.id}>
+                  <Link to={`/listening/${a.id}`} className="flex justify-between gap-2 hover:text-brand-600">
+                    <span className="truncate">{a.title}</span>
+                    <span className="shrink-0 text-xs text-slate-500">{fmtTime(a.duration)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-slate-500">Hali audio yuklanmagan.</p>
+          )}
         </Block>
 
         <Block icon={Presentation} title="Presentation" to={`/presentation${q}`}>

@@ -6,7 +6,7 @@ import { userCol, userDoc } from './db'
  * To'liq zaxiraga kiradigan kolleksiyalar (users/me/<name>).
  * Yangi bo'lim qo'shilganda shu ro'yxatga qo'shiladi.
  */
-export const BACKUP_COLLECTIONS = ['lessons', 'definitions', 'destinationUnits', 'destinationWords', 'destinationExercises', 'testResults', 'testSentences', 'meta'] as const
+export const BACKUP_COLLECTIONS = ['lessons', 'definitions', 'destinationUnits', 'destinationWords', 'destinationExercises', 'testResults', 'testSentences', 'listening', 'recent', 'meta'] as const
 // Fayllar (files, fileChunks) zaxiraga kirmaydi — ular katta; asl fayllar kompyuteringizda bor.
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json }

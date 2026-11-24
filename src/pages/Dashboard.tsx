@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { BookA, ClipboardCheck, GraduationCap, Library, PlayCircle, Search } from 'lucide-react'
+import { BookA, ClipboardCheck, GraduationCap, Library, Search } from 'lucide-react'
 import { useApp } from '@/context/AppProvider'
 import { LessonCard } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
+import { RecentPanel } from '@/components/RecentPanel'
+import { useListening } from '@/services/listening'
 import { useDefinitions } from '@/services/definitions'
 import { useDestinationWords } from '@/services/destination'
 import { useTestResults } from '@/services/tests'
@@ -27,6 +29,12 @@ export default function Dashboard() {
   const { items: defs } = useDefinitions()
   const { items: destWords } = useDestinationWords()
   const { items: tests } = useTestResults()
+  const { items: audios } = useListening()
+  const audioCount = useMemo(() => {
+    const m = new Map<number, number>()
+    audios.forEach((a) => a.lesson && m.set(a.lesson, (m.get(a.lesson) ?? 0) + 1))
+    return m
+  }, [audios])
   const avg = tests.length ? Math.round(tests.reduce((s, t) => s + t.percent, 0) / tests.length) : null
   const defCount = useMemo(() => {
     const m = new Map<number, number>()
@@ -59,10 +67,7 @@ export default function Dashboard() {
         <Stat icon={ClipboardCheck} label={avg !== null ? `Ishlangan testlar · o'rtacha ${avg}%` : 'Ishlangan testlar'} value={tests.length} to="/tests" />
       </section>
 
-      <section className="card flex items-center gap-3 p-4 text-sm text-slate-500">
-        <PlayCircle size={20} className="shrink-0 text-brand-500" />
-        Davom ettirish: oxirgi ochilgan audio, video va unitlar shu yerda chiqadi.
-      </section>
+      <RecentPanel />
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -79,7 +84,7 @@ export default function Dashboard() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((l) => (
-            <LessonCard key={l.id} lesson={l} counts={{ definitions: defCount.get(l.number) }} />
+            <LessonCard key={l.id} lesson={l} counts={{ definitions: defCount.get(l.number), listening: audioCount.get(l.number) }} />
           ))}
         </div>
         {lessons.length > 0 && filtered.length === 0 && (
