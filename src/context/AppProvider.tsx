@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { onAuthStateChanged, signInAnonymously } from 'firebase/auth'
 import { firebaseAuth, isFirebaseConfigured } from '@/lib/firebase'
 import { seedIfNeeded } from '@/services/seed'
-import { subscribeLessons } from '@/services/lessons'
+import { lessonsFromPlan, subscribeLessons } from '@/services/lessons'
 import type { Lesson } from '@/types'
 
 export type AppStatus = 'loading' | 'seeding' | 'ready' | 'offline-demo' | 'error'
@@ -37,7 +37,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         setStatus('error')
         setError(
-          'Anonim kirish ishlamadi. Firebase Console → Authentication → Sign-in method → Anonymous yoqilganini tekshiring. ' +
+          'Anonim kirish ishlamadi (lessonlar hozircha rejadan ko‘rsatilmoqda). Firebase Console → Authentication → Sign-in method → Anonymous yoqilganini tekshiring. ' +
             (e instanceof Error ? e.message : ''),
         )
       }
@@ -66,8 +66,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [authed])
 
-  // 3) Lessonlar (real vaqtda)
+  // 3) Lessonlar (real vaqtda). Ulanib bo'lmasa — hech bo'lmasa rejadan ko'rsatamiz
   useEffect(() => {
+    if (status === 'error') {
+      setLessons((cur) => (cur.length ? cur : lessonsFromPlan()))
+      return
+    }
     if (status !== 'ready' && status !== 'offline-demo') return
     return subscribeLessons(setLessons, (e) => setError(e.message))
   }, [status])
