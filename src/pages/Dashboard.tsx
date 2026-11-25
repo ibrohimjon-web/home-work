@@ -6,6 +6,7 @@ import { LessonCard } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
 import { RecentPanel } from '@/components/RecentPanel'
 import { useListening } from '@/services/listening'
+import { usePresentations } from '@/services/presentations'
 import { useDefinitions } from '@/services/definitions'
 import { useDestinationWords } from '@/services/destination'
 import { useTestResults } from '@/services/tests'
@@ -30,6 +31,12 @@ export default function Dashboard() {
   const { items: destWords } = useDestinationWords()
   const { items: tests } = useTestResults()
   const { items: audios } = useListening()
+  const { items: presos } = usePresentations()
+  const presCount = useMemo(() => {
+    const m = new Map<number, number>()
+    presos.forEach((p) => p.lesson && m.set(p.lesson, (m.get(p.lesson) ?? 0) + 1))
+    return m
+  }, [presos])
   const audioCount = useMemo(() => {
     const m = new Map<number, number>()
     audios.forEach((a) => a.lesson && m.set(a.lesson, (m.get(a.lesson) ?? 0) + 1))
@@ -84,7 +91,7 @@ export default function Dashboard() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((l) => (
-            <LessonCard key={l.id} lesson={l} counts={{ definitions: defCount.get(l.number), listening: audioCount.get(l.number) }} />
+            <LessonCard key={l.id} lesson={l} counts={{ definitions: defCount.get(l.number), listening: audioCount.get(l.number), presentation: presCount.get(l.number) }} />
           ))}
         </div>
         {lessons.length > 0 && filtered.length === 0 && (

@@ -22,6 +22,7 @@ const NAMES: Record<string, string> = {
   murphyUnits: 'Murphy unitlari',
   murphyProgress: 'Murphy progress',
   murphyVideos: 'Murphy videolari',
+  presentations: 'Taqdimotlar',
   meta: 'Xizmat ma’lumotlari',
 }
 

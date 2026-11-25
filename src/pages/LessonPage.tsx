@@ -6,6 +6,7 @@ import { MiniTestBadges, NoteBadge, unitRange } from '@/components/LessonCard'
 import { PageHeader } from '@/components/PageHeader'
 import { useDefinitions } from '@/services/definitions'
 import { fmtTime, useListening } from '@/services/listening'
+import { usePresentations } from '@/services/presentations'
 
 function Block({ icon: Icon, title, to, children }: { icon: typeof BookA; title: string; to: string; children: ReactNode }) {
   return (
@@ -32,6 +33,8 @@ export default function LessonPage() {
   const defs = allDefs.filter((d) => d.lesson === lesson?.number)
   const { items: allAudio } = useListening()
   const audios = allAudio.filter((a) => a.lesson === lesson?.number)
+  const { items: allPres } = usePresentations()
+  const presos = allPres.filter((p) => p.lesson === lesson?.number)
 
   if (!lesson)
     return (
@@ -123,8 +126,21 @@ export default function LessonPage() {
           )}
         </Block>
 
-        <Block icon={Presentation} title="Presentation" to={`/presentation${q}`}>
-          <p className="text-slate-500">Hali taqdimot yo'q.</p>
+        <Block icon={Presentation} title={`Presentation (${presos.length})`} to={`/presentation${q}`}>
+          {presos.length ? (
+            <ul className="space-y-1">
+              {presos.map((p) => (
+                <li key={p.id}>
+                  <Link to={`/presentation/${p.id}`} className="flex justify-between gap-2 hover:text-brand-600">
+                    <span className="truncate">{p.topic}</span>
+                    <span className="shrink-0 text-xs text-slate-500">{p.slides.length} slayd</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-slate-500">Hali taqdimot yo'q.</p>
+          )}
         </Block>
 
         <Block icon={Library} title="Destination" to="/destination">
