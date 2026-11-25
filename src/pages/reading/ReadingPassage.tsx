@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, BookOpenText, Eye, EyeOff, Image as ImageIcon, ListChecks, Loader2, Pencil, RefreshCw, Sparkles } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
@@ -60,8 +60,12 @@ export default function ReadingPassage() {
   const [exBusy, setExBusy] = useState(false)
   const [editing, setEditing] = useState(false)
 
+  // Foydalanuvchi o'zi bo'lim tanlamaguncha: matn bo'lsa — "Matn", hech narsa bo'lmasa — "Rasmlar".
+  // (Ma'lumot kech yetib kelsa ham to'g'ri bo'limga qaytadi.)
+  const userPickedTab = useRef(false)
   useEffect(() => {
-    if (!loading && !doc?.content && pages.length === 0) setTab('pages')
+    if (userPickedTab.current || loading) return
+    setTab(doc?.content ? 'text' : pages.length === 0 ? 'pages' : 'text')
   }, [loading, doc?.content, pages.length])
 
   useEffect(() => {
@@ -179,7 +183,10 @@ export default function ReadingPassage() {
 
         <div className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 p-1 dark:border-slate-800">
           {tabs.map(([t, label, Icon]) => (
-            <button key={t} className={`btn flex-1 !py-1.5 whitespace-nowrap ${tab === t ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`} onClick={() => setTab(t)}>
+            <button key={t} className={`btn flex-1 !py-1.5 whitespace-nowrap ${tab === t ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`} onClick={() => {
+                userPickedTab.current = true
+                setTab(t)
+              }}>
               <Icon size={16} /> {label}
             </button>
           ))}

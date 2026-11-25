@@ -1,0 +1,47 @@
+{
+  "folder": "C:/Users/Algoritm/OneDrive/Desktop/work-uchun-kerakliklar/reading",
+  "passages": [
+    {
+      "lesson": 1,
+      "index": 1,
+      "title": "Beautiful Natural Places — Guess Where?",
+      "photos": ["photo_1_2026-11-24_13-52-50.jpg", "photo_2_2026-11-24_13-52-50.jpg", "photo_3_2026-11-24_13-52-50.jpg", "photo_4_2026-11-24_13-52-50.jpg", "photo_5_2026-11-24_13-52-50.jpg"],
+      "note": "The last image also contains the beginning of the next text (The Japanese Kimono) — ignore it."
+    },
+    {
+      "lesson": 2,
+      "index": 1,
+      "title": "The Japanese Kimono",
+      "photos": ["photo_5_2026-11-24_13-52-50.jpg", "photo_6_2026-11-24_13-52-50.jpg", "photo_7_2026-11-24_13-52-50.jpg", "photo_8_2026-11-24_13-52-50.jpg", "photo_9_2026-11-24_13-52-50.jpg", "photo_10_2026-11-24_13-52-50.jpg"],
+      "note": "The first image starts with the end of the previous text's exercises; the last image continues with the next text (Interesting Dining Manners in Different Cultures) — ignore both."
+    },
+    {
+      "lesson": 3,
+      "index": 1,
+      "title": "Interesting Dining Manners in Different Cultures",
+      "photos": ["photo_10_2026-11-24_13-52-50.jpg", "photo_11_2026-11-24_13-52-50.jpg", "photo_12_2026-11-24_13-52-50.jpg", "photo_13_2026-11-24_13-52-50.jpg", "photo_14_2026-11-24_13-52-50.jpg"],
+      "note": "The first image starts with the end of the kimono text's exercises; the last image continues with the next text (Dogs) — ignore both."
+    },
+    {
+      "lesson": 4,
+      "index": 1,
+      "title": "Dogs - Our Loyal Friends",
+      "photos": ["photo_14_2026-11-24_13-52-50.jpg", "photo_15_2026-11-24_13-52-50.jpg", "photo_16_2026-11-24_13-52-50.jpg", "photo_17_2026-11-24_13-52-50.jpg", "photo_18_2026-11-24_13-52-50.jpg", "photo_19_2026-11-24_13-52-50.jpg"],
+      "note": "The first image starts with the end of the dining manners exercises; the last image continues with the next text (The World's Most Beautiful Natural Wonders) — ignore both."
+    },
+    {
+      "lesson": 5,
+      "index": 1,
+      "title": "The World's Most Beautiful Natural Wonders",
+      "photos": ["photo_19_2026-11-24_13-52-50.jpg", "photo_20_2026-11-24_13-52-50.jpg", "photo_21_2026-11-24_13-52-50.jpg", "photo_22_2026-11-24_13-52-50.jpg", "photo_23_2026-11-24_13-52-50.jpg"],
+      "note": "The first image starts with the end of the dogs exercises; the last image continues with the next text (Interesting Traditional Marriage Customs around the World) — ignore both."
+    },
+    {
+      "lesson": 6,
+      "index": 1,
+      "title": "Interesting Traditional Marriage Customs around the World",
+      "photos": ["photo_23_2026-11-24_13-52-50.jpg", "photo_24_2026-11-24_13-52-50.jpg", "photo_25_2026-11-24_13-52-50.jpg", "photo_26_2026-11-24_13-52-50.jpg", "photo_27_2026-11-24_13-52-50.jpg"],
+      "note": "The first image starts with the end of the natural wonders exercises; the last image ends with the title of the next text (Summer Solstice) — ignore both."
+    }
+  ]
+}

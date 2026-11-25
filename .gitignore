@@ -11,3 +11,4 @@ data/murphy/pages
 tsconfig.tsbuildinfo
 public/__*
 data/murphy/import.log
+data/reading-import.log

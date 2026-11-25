@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "icons": "node scripts/make-icons.mjs",
     "deploy": "npm run build && firebase deploy",
-    "murphy": "node --experimental-strip-types --no-warnings scripts/import-murphy.ts"
+    "murphy": "node --experimental-strip-types --no-warnings scripts/import-murphy.ts",
+    "reading": "node --experimental-strip-types --no-warnings scripts/import-reading.ts"
   },
   "dependencies": {
     "docx": "^9.16.0",
