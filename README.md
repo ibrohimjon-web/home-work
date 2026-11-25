@@ -144,3 +144,12 @@ npm run murphy -- --seed                  # tayyor JSON'larni Firestore'ga qayta
 - Skript App Check debug token (`VITE_FIREBASE_APPCHECK_DEBUG`) orqali ishlaydi.
 - PDF yo'li: `--pdf "C:\...\English Grammar in Use 4th edition- Raymond Murphy.pdf"` yoki `MURPHY_PDF` muhit o'zgaruvchisi.
 - Ilovada asl sahifani ko'rish uchun PDF'ni **Kerakli fayllar → Murphy** ga yuklang (30 MB, bir necha daqiqa).
+
+## Deploy holati
+
+- Ilova: **https://home-work-8c624.web.app** (Firebase Hosting, PWA — telefonda brauzer menyusi → «Bosh ekranga qo'shish»).
+- Qayta deploy: `npm run deploy` (build + `firebase deploy`). CLI loyiha egasi akkauntida bo'lishi kerak:
+  `firebase login:use <loyiha egasi email>`.
+- Jonli saytda App Check reCAPTCHA v3 orqali ishlaydi; lokal ishlashda (`npm run dev`) va `npm run murphy` skriptida — debug token.
+- Tavsiya: hammasi ishlayotganiga ishonch hosil qilgach, Firebase Console → App Check → **APIs** → *Cloud Firestore* → **Enforce**.
+  Shunda ma'lumotlarga faqat haqiqiy ilova (reCAPTCHA'dan o'tgan) kira oladi — parolsiz ilova uchun muhim himoya.
