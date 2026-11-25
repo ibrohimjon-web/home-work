@@ -77,7 +77,7 @@ export default function ListeningHome() {
       {loading ? (
         <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
       ) : list.length ? (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {list.map((i) => {
             const pct = i.duration ? Math.min(100, (i.lastPosition / i.duration) * 100) : 0
             return (
@@ -179,7 +179,7 @@ function AddModal({ open, defaultLesson, onClose, onAdded }: { open: boolean; de
       }
     >
       <form id="add-audio" onSubmit={save} className="space-y-4 text-sm">
-        <div className="grid gap-3 sm:grid-cols-[1fr_120px]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_120px]">
           <label className="space-y-1">
             <span className="font-medium">Dars nomi</span>
             <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="masalan: Unit 3 Listening — Holidays" />

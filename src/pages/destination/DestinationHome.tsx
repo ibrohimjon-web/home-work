@@ -62,7 +62,7 @@ export default function DestinationHome() {
       ) : loading ? (
         <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {sorted.map((u) => {
             const s = stats.get(u.unit) ?? { total: 0, learned: 0 }
             const pct = s.total ? Math.round((s.learned / s.total) * 100) : 0

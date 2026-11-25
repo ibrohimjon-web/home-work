@@ -66,7 +66,7 @@ export default function DefinitionsHome() {
       ) : loading ? (
         <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
       ) : groups.length ? (
-        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {groups.map((g) => (
             <Link key={g.lesson} to={`/definitions/lesson/${g.lesson}`} className="card flex items-center gap-3 p-4 transition hover:border-brand-300 dark:hover:border-brand-700">
               <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-lg font-bold text-white">{g.lesson}</div>

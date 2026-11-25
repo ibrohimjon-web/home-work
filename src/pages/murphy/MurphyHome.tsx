@@ -81,7 +81,7 @@ export default function MurphyHome() {
                 {g.label}
                 {g.note && <span className="chip ml-2 bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">{g.note}</span>}
               </h2>
-              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 {g.units.map((n) => {
                   const u = byId.get(n)
                   const p = prog.get(unitId(n))
@@ -91,7 +91,7 @@ export default function MurphyHome() {
                     <Link
                       key={n}
                       to={`/murphy/unit/${n}`}
-                      className={`card flex items-center gap-3 p-3 transition hover:border-brand-300 dark:hover:border-brand-700 ${u ? '' : 'opacity-60'}`}
+                      className={`card flex min-w-0 items-center gap-3 p-3 transition hover:border-brand-300 dark:hover:border-brand-700 ${u ? '' : 'opacity-60'}`}
                     >
                       <div className={`grid size-10 shrink-0 place-items-center rounded-xl text-sm font-bold text-white ${p?.done ? 'bg-emerald-500' : 'bg-brand-600'}`}>
                         {p?.done ? <CheckCircle2 size={20} /> : n}

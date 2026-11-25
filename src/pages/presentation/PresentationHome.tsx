@@ -60,7 +60,7 @@ export default function PresentationHome() {
       {loading ? (
         <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
       ) : list.length ? (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (
             <li key={p.id} className="card flex flex-col gap-3 p-4">
               <Link to={`/presentation/${p.id}`} className="flex items-start gap-3">
@@ -150,7 +150,7 @@ function CreateModal({ open, defaultLesson, onClose }: { open: boolean; defaultL
       }
     >
       <div className="space-y-3 text-sm">
-        <div className="grid gap-3 sm:grid-cols-[1fr_110px]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_110px]">
           <label className="space-y-1">
             <span className="font-medium">Mavzu</span>
             <input className="input" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="masalan: My favourite place in Uzbekistan" autoFocus />

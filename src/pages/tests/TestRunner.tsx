@@ -241,7 +241,7 @@ function MatchView({ q, shown, onAnswer }: { q: MatchQuestion; shown: boolean; o
   return (
     <div className="space-y-4">
       <p className="text-sm text-slate-500">Chapdan so'zni, o'ngdan unga mos {q.rightLabel.toLowerCase()}ni bosing.</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <ul className="space-y-2">
           {q.pairs.map((p, i) => {
             const chosen = sel[p.word.key]

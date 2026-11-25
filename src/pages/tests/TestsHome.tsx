@@ -296,7 +296,7 @@ export default function TestsHome() {
 
           <div className="space-y-3">
             <h2 className="font-semibold">3. Test turlari</h2>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {QUESTION_TYPES.map((t) => {
                 const on = cfg.types.includes(t.id)
                 return (

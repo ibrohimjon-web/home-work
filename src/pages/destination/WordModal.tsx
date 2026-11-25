@@ -93,7 +93,7 @@ export function WordModal({
     >
       {d && (
         <form id="dest-word" onSubmit={save} className="grid gap-3 text-sm">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="space-y-1">
               <span className="font-medium">Sarlavha</span>
               <select className="input" value={d.section} onChange={(e) => setD({ ...d, section: e.target.value as DestinationSectionTitle })}>

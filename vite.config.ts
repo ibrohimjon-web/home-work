@@ -35,6 +35,16 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Faqat eksport uchun kerak bo'ladigan og'ir kutubxonalar oldindan keshlanmaydi —
+        // birinchi ishlatilganda yuklanib, keyin runtime keshdan olinadi
+        globIgnores: ['**/xlsx-*.js', '**/jspdf*.js', '**/pptxgen*.js', '**/html2canvas*.js', '**/purify*.js', '**/index.es-*.js'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/assets/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'assets-lazy', expiration: { maxEntries: 60 } },
+          },
+        ],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: '/index.html',
       },

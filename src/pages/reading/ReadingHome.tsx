@@ -57,7 +57,7 @@ export default function ReadingHome() {
               Lesson {lesson.number}
               {lesson.readingMiniTest && <span className="ml-2 chip bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">{lesson.readingMiniTest}</span>}
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {passages.map((p) => (
                 <Link
                   key={p.index}

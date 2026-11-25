@@ -89,7 +89,7 @@ export default function Dashboard() {
             />
           </label>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((l) => (
             <LessonCard key={l.id} lesson={l} counts={{ definitions: defCount.get(l.number), listening: audioCount.get(l.number), presentation: presCount.get(l.number) }} />
           ))}
