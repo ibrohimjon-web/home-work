@@ -23,12 +23,27 @@ export function createCollectionStore<T extends { id: string }>(name: string, ma
 
   function start() {
     if (unsub || !isFirebaseConfigured) return
+    // Yangi qurilmada birinchi javob bo'sh lokal keshdan keladi — uni "ma'lumot yo'q" deb qabul qilmaymiz:
+    // serverdan javob kelguncha (yoki internet bo'lmasa 4 soniya) "yuklanmoqda" holati saqlanadi.
+    let settled = false
+    const settleTimer = setTimeout(() => {
+      if (settled) return
+      settled = true
+      state = { ...state, loading: false }
+      emit()
+    }, 4000)
     unsub = onSnapshot(
       userCol(name),
+      { includeMetadataChanges: true },
       (snap) => {
+        const emptyFromCache = snap.metadata.fromCache && snap.empty
+        if (!settled && !emptyFromCache) {
+          settled = true
+          clearTimeout(settleTimer)
+        }
         state = {
           items: snap.docs.map((d) => (map ? map(d.id, d.data()) : ({ id: d.id, ...d.data() } as T))),
-          loading: false,
+          loading: !settled,
           error: null,
         }
         emit()

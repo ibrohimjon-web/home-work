@@ -124,6 +124,11 @@ export default function ReadingPassage() {
   const content = doc?.content
   const exercises = useMemo(() => (doc?.exercises ? normalizeExercises(doc.exercises) : []), [doc?.exercises])
   const hasAiEx = exercises.some((e) => e.origin === 'ai')
+  // Rasm izohi bo'lim sarlavhasi bilan bir xil bo'lsa — takrorlamaymiz
+  const headingTexts = useMemo(
+    () => new Set((content?.blocks ?? []).filter((b) => b.type === 'heading').map((b) => b.text.trim().toLowerCase())),
+    [content],
+  )
   const plain = useMemo(() => (content ? contentToPlain(content) : ''), [content])
   const grader = useCallback((its: Array<{ question: string; expected: string; answer: string }>) => gradeShortAnswers(plain, its), [plain])
 
@@ -154,7 +159,9 @@ export default function ReadingPassage() {
               <div className="aspect-video animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
             )
           ) : null}
-          {b.text && <figcaption className="text-center text-sm text-slate-600 italic dark:text-slate-400">{b.text}</figcaption>}
+          {b.text && !headingTexts.has(b.text.trim().toLowerCase()) && (
+            <figcaption className="text-center text-sm text-slate-600 italic dark:text-slate-400">{b.text}</figcaption>
+          )}
         </figure>
       )
     }
