@@ -6,7 +6,7 @@
  *   npm run reading -- --only 2,3       # faqat shu lessonlar
  *   npm run reading -- --force          # tayyorlarini ham qayta ishlash
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { Schema } from 'firebase/ai'
 import { Bytes, doc, getDoc, serverTimestamp, setDoc, writeBatch, collection } from 'firebase/firestore'
@@ -317,8 +317,15 @@ for (const p of map.passages) {
     for (const f of p.photos) prepared.push(await preparePhoto(f))
     console.log(`  L${p.lesson}: burilishlar ${prepared.map((x) => x.rotation).join(',')}`)
 
+    // data/reading-manual/Lxx-i.json bo'lsa — matn qo'lda tayyorlangan (OCR o'rniga shu ishlatiladi)
+    const manualPath = `data/reading-manual/${readingId(p.lesson, p.index)}.json`
+    const manual = existsSync(manualPath) ? (JSON.parse(readFileSync(manualPath, 'utf8')) as OcrResult) : null
     const [ocr, detected] = await withNet(
-      () => Promise.all([ocrPassage(p, prepared), Promise.all(prepared.map((x) => detectFigures(x.jpg)))]),
+      () =>
+        Promise.all([
+          manual ? Promise.resolve({ data: manual, model: "qo'lda (Claude)" }) : ocrPassage(p, prepared),
+          Promise.all(prepared.map((x) => detectFigures(x.jpg))),
+        ]),
       `L${p.lesson} OCR`,
     )
 
