@@ -12,3 +12,7 @@ tsconfig.tsbuildinfo
 public/__*
 data/murphy/import.log
 data/reading-import.log
+
+# Kitob matnlari (mualliflik huquqi) — ommaviy repoga kirmaydi; Firestore va lokal diskda bor
+data/murphy/unit-*.json
+data/reading-manual/
