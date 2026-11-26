@@ -27,7 +27,7 @@ const opt = (n: string) => {
   const i = args.indexOf(`--${n}`)
   return i >= 0 ? args[i + 1] : undefined
 }
-const DEFAULT_PDF = 'C:/Users/Algoritm/OneDrive/Desktop/work-uchun-kerakliklar/English Grammar in Use 4th edition- Raymond Murphy.pdf'
+const DEFAULT_PDF = 'C:/Users/Algoritm/OneDrive/Desktop/Papkalar/work-uchun-kerakliklar/English Grammar in Use 4th edition- Raymond Murphy.pdf'
 const PDF_PATH = opt('pdf') ?? process.env.MURPHY_PDF ?? DEFAULT_PDF
 const OUT = 'data/murphy'
 const PAGES = join(OUT, 'pages')

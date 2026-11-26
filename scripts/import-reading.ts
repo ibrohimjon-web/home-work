@@ -215,12 +215,97 @@ function normalizeChoice(items: Array<{ prompt: string; options?: string[]; answ
   })
 }
 
+// ---------- OCR (RECITATION filtri uchun zaxira yo'llar bilan) ----------
+type OcrResult = {
+  title: string
+  subtitle?: string
+  blocks: Block[]
+  exercises?: Array<{ kind: string; title?: string; instruction: string; wordBank?: string[]; items: Array<{ prompt: string; options?: string[]; answer: string }> }>
+}
+const isRecitation = (e: unknown) => /RECITATION/i.test(e instanceof Error ? e.message : String(e))
+
+async function ocrPassage(p: MapEntry, prepared: Array<{ jpg: Buffer }>): Promise<{ data: OcrResult; model: string }> {
+  const ask = (imgs: Array<{ jpg: Buffer }>, model: string, extra = '', temperature = 0.1) =>
+    aiJson<OcrResult>({
+      schema: ocrSchema,
+      model,
+      temperature,
+      system: `${OCR_SYSTEM}\n\nExercise format:\n${EXERCISE_RULES}`,
+      parts: [
+        ...imgs.map((x) => imagePart(x.jpg, 'image/jpeg')),
+        `There are ${imgs.length} page image(s), in reading order. Return ONLY the text titled "${p.title}" (Lesson ${p.lesson})${p.note ? `. Note: ${p.note}` : ''}.${extra}`,
+      ],
+    })
+  // 1) hammasi birga (asosiy model), 2) boshqa model, 3) sahifama-sahifa
+  for (const [model, t] of [
+    [SMART, 0.1],
+    [FAST, 0.3],
+  ] as const) {
+    try {
+      return await ask(prepared, model, '', t)
+    } catch (e) {
+      if (!isRecitation(e)) throw e
+      console.log(`  L${p.lesson}: RECITATION (${model}) — boshqa yo'l bilan urinilmoqda`)
+    }
+  }
+  const merged: OcrResult = { title: p.title, blocks: [], exercises: [] }
+  let model = FAST
+  for (let i = 0; i < prepared.length; i++) {
+    const extra = ` This is page ${i + 1} of ${prepared.length} of this text — return only what is on THIS page (it may start or end mid-paragraph; keep text exactly as printed).`
+    let r: { data: OcrResult; model: string } | null = null
+    for (const m of [FAST, SMART])
+      try {
+        r = await ask([prepared[i]], m, extra, 0.2)
+        break
+      } catch (e) {
+        if (!isRecitation(e)) throw e
+      }
+    if (!r) {
+      console.log(`  L${p.lesson}: ${i + 1}-sahifa o'qilmadi (RECITATION) — keyin ilovada qo'lda to'ldirish kerak`)
+      merged.blocks.push({ type: 'note', text: `(${i + 1}-sahifa matni avtomatik o'qilmadi — asl rasmga qarang yoki «Tuzatish» orqali kiriting)` })
+      continue
+    }
+    model = r.model
+    if (i === 0) {
+      merged.title = r.data.title || p.title
+      merged.subtitle = r.data.subtitle
+    }
+    // Sahifa ichidagi rasm indekslarini umumiy indeksga o'tkazamiz
+    const bl = (r.data.blocks ?? []).map((b) => ({ ...b, page: b.type === 'figure' ? i : b.page }))
+    // Sahifa chegarasida bo'lingan paragrafni birlashtirish
+    const last = merged.blocks[merged.blocks.length - 1]
+    if (last?.type === 'paragraph' && bl[0]?.type === 'paragraph' && !/[.!?"”]$/.test(last.text.trim())) {
+      last.text = `${last.text.trim()} ${bl.shift()!.text.trim()}`
+    }
+    merged.blocks.push(...bl)
+    merged.exercises!.push(...(r.data.exercises ?? []))
+  }
+  return { data: merged, model: `${model} (sahifama-sahifa)` }
+}
+
+/** Internet uzilib qolsa — kutib qayta urinish */
+async function withNet<T>(fn: () => Promise<T>, label: string): Promise<T> {
+  for (let k = 0; ; k++) {
+    try {
+      return await fn()
+    } catch (e) {
+      const m = e instanceof Error ? e.message : String(e)
+      if (k < 8 && /offline|unavailable|fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND|network/i.test(m)) {
+        console.log(`  ${label}: internet yo'q, ${15 * (k + 1)}s kutilmoqda…`)
+        await new Promise((r) => setTimeout(r, 15000 * (k + 1)))
+        continue
+      }
+      throw e
+    }
+  }
+}
+
 // ---------- Asosiy ----------
 await signIn()
 for (const p of map.passages) {
   if (only && !only.includes(p.lesson)) continue
   const ref = doc(db, 'users/me/readings', readingId(p.lesson, p.index))
-  const existing = await getDoc(ref)
+  const existing = await withNet(() => getDoc(ref), `L${p.lesson}`)
   const ex = existing.exists() ? existing.data() : null
   if (ex?.content && !flag('force') && (ex.pages?.length ?? 0) >= p.photos.length) {
     console.log(`= L${p.lesson} "${p.title}" — tayyor, o'tkazildi`)
@@ -232,19 +317,10 @@ for (const p of map.passages) {
     for (const f of p.photos) prepared.push(await preparePhoto(f))
     console.log(`  L${p.lesson}: burilishlar ${prepared.map((x) => x.rotation).join(',')}`)
 
-    const [ocr, detected] = await Promise.all([
-      aiJson<{ title: string; subtitle?: string; blocks: Block[]; exercises?: Array<{ kind: string; title?: string; instruction: string; wordBank?: string[]; items: Array<{ prompt: string; options?: string[]; answer: string }> }> }>({
-        schema: ocrSchema,
-        model: SMART,
-        temperature: 0.1,
-        system: `${OCR_SYSTEM}\n\nExercise format:\n${EXERCISE_RULES}`,
-        parts: [
-          ...prepared.map((x) => imagePart(x.jpg, 'image/jpeg')),
-          `There are ${prepared.length} page image(s), in reading order. Return ONLY the text titled "${p.title}" (Lesson ${p.lesson})${p.note ? `. Note: ${p.note}` : ''}.`,
-        ],
-      }),
-      Promise.all(prepared.map((x) => detectFigures(x.jpg))),
-    ])
+    const [ocr, detected] = await withNet(
+      () => Promise.all([ocrPassage(p, prepared), Promise.all(prepared.map((x) => detectFigures(x.jpg)))]),
+      `L${p.lesson} OCR`,
+    )
 
     const blocks: Block[] = (ocr.data.blocks ?? [])
       .filter((b) => b.text?.trim() || b.type === 'figure')
@@ -264,9 +340,10 @@ for (const p of map.passages) {
 
     // Eski sahifa rasmlari (qayta ishlashda) — yangi yuklanganidan keyin o'chiriladi
     const pages = []
-    for (const [i, x] of prepared.entries()) pages.push({ fileId: await uploadJpg(x.jpg, `${readingId(p.lesson, p.index)}-p${i + 1}.jpg`), width: x.width, height: x.height })
+    for (const [i, x] of prepared.entries())
+      pages.push({ fileId: await withNet(() => uploadJpg(x.jpg, `${readingId(p.lesson, p.index)}-p${i + 1}.jpg`), `L${p.lesson} yuklash`), width: x.width, height: x.height })
 
-    await setDoc(ref, {
+    await withNet(() => setDoc(ref, {
       lesson: p.lesson,
       index: p.index,
       title: p.title,
@@ -275,7 +352,7 @@ for (const p of map.passages) {
       exercises: exercises.length || aiOnes.length ? JSON.parse(JSON.stringify({ exercises: [...exercises, ...aiOnes], createdAt: Date.now() })) : null,
       exercisesSource: exercises.length ? 'page' : aiOnes.length ? 'ai' : null,
       updatedAt: serverTimestamp(),
-    })
+    }), `L${p.lesson} saqlash`)
     if (ex?.pages?.length) {
       const b = writeBatch(db)
       for (const old of ex.pages as Array<{ fileId: string }>) {
