@@ -29,7 +29,7 @@ interface MapEntry {
   photos: string[]
   note?: string
 }
-const map = JSON.parse(readFileSync('data/reading-map.json', 'utf8')) as { folder: string; passages: MapEntry[] }
+const map = JSON.parse(readFileSync('data/reading-map.json', 'utf8')) as { folder: string; passages: MapEntry[]; rotations?: Record<string, number> }
 const only = opt('only')?.split(',').map(Number)
 const pad = (n: number, l = 2) => String(n).padStart(l, '0')
 const readingId = (l: number, i: number) => `L${pad(l)}-${i}`
@@ -55,7 +55,8 @@ async function preparePhoto(file: string) {
   if (pageCache.has(file)) return pageCache.get(file)!
   const raw = readFileSync(`${map.folder}/${file}`)
   const base = await sharp(raw).rotate().resize(1600, 1600, { fit: 'inside' }).jpeg({ quality: 85 }).toBuffer()
-  const rotation = await detectRotation(base)
+  // Xaritada qo'lda tasdiqlangan burilish bo'lsa — o'sha, bo'lmasa AI aniqlaydi
+  const rotation = map.rotations?.[file] ?? (await detectRotation(base))
   const jpg = rotation ? await sharp(base).rotate(rotation).jpeg({ quality: 85 }).toBuffer() : base
   const meta = await sharp(jpg).metadata()
   const out = { jpg, width: meta.width!, height: meta.height!, rotation }

@@ -97,9 +97,27 @@ export async function detectRotation(img: Blob): Promise<0 | 90 | 180 | 270> {
       'You look at a photo of a printed book page. Decide how many degrees the image must be rotated CLOCKWISE so that the main printed text reads normally (horizontal lines, top to bottom, not upside down). Ignore faint mirrored text showing through from the back side of the paper.',
     prompt: [await fileToPart(small.blob), 'Answer with rotation: 0, 90, 180 or 270.'],
   })
-  const r = Number(res.rotation)
-  return (r === 90 || r === 180 || r === 270 ? r : 0) as 0 | 90 | 180 | 270
+  let r = Number(res.rotation)
+  if (r !== 90 && r !== 180 && r !== 270) r = 0
+  // AI 90° va 270° ni (va teskari sahifani) ba'zan adashtiradi — burilgan nusxani tekshirib olamiz
+  try {
+    const turned = r ? await prepareImage(small.blob, 640, r as 90 | 180 | 270, 0.7) : small
+    const chk = await generateJson<{ upright: boolean }>({
+      schema: uprightSchema,
+      tier: 'fast',
+      temperature: 0,
+      system:
+        'You look at a photo of a printed book page. Answer whether the main printed text is UPRIGHT (readable normally, lines horizontal, not upside down, not sideways). Ignore faint mirrored text showing through from the back of the paper.',
+      prompt: [await fileToPart(turned.blob), 'Is the main text upright?'],
+    })
+    if (!chk.upright) r = (r + 180) % 360
+  } catch {
+    /* tekshirib bo'lmasa — birinchi javob qoladi */
+  }
+  return r as 0 | 90 | 180 | 270
 }
+
+const uprightSchema = Schema.object({ properties: { upright: Schema.boolean() } })
 
 /** Rasmni tayyorlab (EXIF + AI burish + 1600px) saqlash */
 export async function addPageImage(file: Blob, opts: { autoRotate: boolean; onStage?: (s: string) => void; onProgress?: (p: number) => void }): Promise<ReadingPage> {
