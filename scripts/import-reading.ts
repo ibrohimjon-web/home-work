@@ -329,8 +329,10 @@ for (const p of map.passages) {
       `L${p.lesson} OCR`,
     )
 
+    const EXERCISE_HEADINGS = /^(comprehension exercises|vocabulary questions|collocation questions|wh questions|evaluating statements|true or false\??)$/i
     const blocks: Block[] = (ocr.data.blocks ?? [])
       .filter((b) => b.text?.trim() || b.type === 'figure')
+      .filter((b) => !(b.type === 'heading' && EXERCISE_HEADINGS.test(b.text.trim())))
       .map((b) => ({ type: b.type, text: (b.text ?? '').trim(), ...(b.hidden ? { hidden: true } : {}), ...(Number.isInteger(b.page) ? { page: b.page } : {}) }))
     attachFigures(blocks, detected)
     for (const b of blocks) if (b.type === 'figure' && !b.box) delete b.page
