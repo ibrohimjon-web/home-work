@@ -24,9 +24,29 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* Telefonda sahifa yon tomonga surilib ketmasin */
+  html,
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
   body {
     @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+  /* iPhone 16px dan kichik maydonga bosilganda ekranni kattalashtirib yuboradi — telefonda 16px */
+  @media (max-width: 639px) {
+    input:not([type='range']):not([type='checkbox']):not([type='radio']),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+  /* Uzun so'zlar (havola, URL) ekrandan chiqib ketmasin */
+  main {
+    overflow-wrap: break-word;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
@@ -62,5 +82,9 @@
 }
 
 .pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }

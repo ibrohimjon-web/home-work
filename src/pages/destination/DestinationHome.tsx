@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { FileText, Search } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { useDestinationUnits, useDestinationWords, unitTitle, sortWords } from '@/services/destination'
+import { Loading } from '@/components/Loading'
 
 export default function DestinationHome() {
   const { items: units, loading } = useDestinationUnits()
@@ -60,7 +61,7 @@ export default function DestinationHome() {
           {!results.length && <li className="p-6 text-center text-sm text-slate-500">Topilmadi.</li>}
         </ul>
       ) : loading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {sorted.map((u) => {

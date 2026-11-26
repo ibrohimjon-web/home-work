@@ -24,14 +24,18 @@ export function createCollectionStore<T extends { id: string }>(name: string, ma
   function start() {
     if (unsub || !isFirebaseConfigured) return
     // Yangi qurilmada birinchi javob bo'sh lokal keshdan keladi — uni "ma'lumot yo'q" deb qabul qilmaymiz:
-    // serverdan javob kelguncha (yoki internet bo'lmasa 4 soniya) "yuklanmoqda" holati saqlanadi.
+    // serverdan javob kelguncha "yuklanmoqda" holati saqlanadi (telefonda sekin internetda ham).
+    // Internet yo'q bo'lsa — 3 soniyadan keyin keshdagi (bo'sh) holat ko'rsatiladi.
     let settled = false
-    const settleTimer = setTimeout(() => {
-      if (settled) return
-      settled = true
-      state = { ...state, loading: false }
-      emit()
-    }, 4000)
+    const settleTimer = setTimeout(
+      () => {
+        if (settled) return
+        settled = true
+        state = { ...state, loading: false }
+        emit()
+      },
+      typeof navigator !== 'undefined' && navigator.onLine === false ? 3000 : 45000,
+    )
     unsub = onSnapshot(
       userCol(name),
       { includeMetadataChanges: true },

@@ -40,6 +40,7 @@ import {
 } from '@/services/murphy'
 import { setRecent } from '@/services/recent'
 import { UnitEditor } from './UnitEditor'
+import { Loading } from '@/components/Loading'
 
 export default function MurphyUnitPage() {
   const n = Number(useParams().n)
@@ -122,7 +123,7 @@ export default function MurphyUnitPage() {
     }
   }
 
-  if (loading) return <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+  if (loading) return <Loading />
   if (!u)
     return (
       <div className="space-y-4 py-10 text-center text-sm text-slate-500">

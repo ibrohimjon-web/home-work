@@ -43,6 +43,7 @@ import { destinationExercisePrompt, generateExercises, normalizeExercises } from
 import type { DestinationSectionTitle, DestinationWord } from '@/types'
 import type { ExerciseSet } from '@/types/exercise'
 import { WordModal } from './WordModal'
+import { Loading } from '@/components/Loading'
 
 type View = 'words' | 'text' | 'cards' | 'exercises'
 
@@ -178,7 +179,7 @@ export default function DestinationUnit() {
         )}
 
         {loading ? (
-          <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+          <Loading label="So‘zlar yuklanmoqda…" />
         ) : view === 'words' ? (
           <WordsView words={words} onEdit={setEditing} />
         ) : view === 'text' ? (
@@ -391,7 +392,7 @@ function ExercisesView({ unitNo, title, words }: { unitNo: number; title: string
     }
   }
 
-  if (loading) return <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+  if (loading) return <Loading label="So‘zlar yuklanmoqda…" />
   return (
     <div className="space-y-4">
       <div className="card flex flex-wrap items-center gap-3 p-4">

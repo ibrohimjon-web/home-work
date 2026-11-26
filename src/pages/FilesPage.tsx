@@ -15,6 +15,7 @@ import {
   type FileCategory,
   type StoredFile,
 } from '@/services/files'
+import { Loading } from '@/components/Loading'
 
 const CATS = Object.keys(CATEGORY_LABELS) as FileCategory[]
 
@@ -129,7 +130,7 @@ export default function FilesPage() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading label="Fayllar yuklanmoqda…" />
       ) : files.length ? (
         <ul className="card divide-y divide-slate-100 dark:divide-slate-800">
           {files.map((f) => (

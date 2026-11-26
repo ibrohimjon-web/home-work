@@ -10,6 +10,7 @@ import type { Definition } from '@/types'
 import { ExportModal } from './ExportModal'
 import { EditDefinitionModal } from './EditDefinitionModal'
 import { matches, useDefinitionGroups, WordTable } from './shared'
+import { Loading } from '@/components/Loading'
 
 export default function DefinitionsLesson() {
   const n = Number(useParams().n)
@@ -135,7 +136,7 @@ export default function DefinitionsLesson() {
       </div>
 
       {loading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading label="So‘zlar yuklanmoqda…" />
       ) : !items.length ? (
         <div className="card px-6 py-14 text-center text-sm text-slate-500">
           Bu lessonda hali so'z yo'q.{' '}

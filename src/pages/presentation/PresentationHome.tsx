@@ -7,6 +7,7 @@ import { useApp } from '@/context/AppProvider'
 import { useUi } from '@/context/UiProvider'
 import { useMyWords } from '@/hooks/useMyWords'
 import { createPresentation, deletePresentation, generatePresentation, usePresentations, type Presentation } from '@/services/presentations'
+import { Loading } from '@/components/Loading'
 
 export default function PresentationHome() {
   const [params, setParams] = useSearchParams()
@@ -58,7 +59,7 @@ export default function PresentationHome() {
       </div>
 
       {loading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading label="Taqdimotlar yuklanmoqda…" />
       ) : list.length ? (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (

@@ -162,11 +162,60 @@ export function YouTubePlayer({
     return () => window.removeEventListener('keydown', onKey)
   }, [seek, toggle])
 
+  // To'liq ekran: brauzer qo'llasa — haqiqiy (Android/kompyuter, telefon gorizontal buriladi),
+  // qo'llamasa (iPhone) — butun ekranni egallaydigan qatlam
+  const [pseudoFs, setPseudoFs] = useState(false)
   useEffect(() => {
-    const on = () => setFs(document.fullscreenElement === wrap.current)
+    const on = () => {
+      const d = document as Document & { webkitFullscreenElement?: Element }
+      setFs((d.fullscreenElement ?? d.webkitFullscreenElement) === wrap.current)
+    }
     document.addEventListener('fullscreenchange', on)
-    return () => document.removeEventListener('fullscreenchange', on)
+    document.addEventListener('webkitfullscreenchange', on)
+    return () => {
+      document.removeEventListener('fullscreenchange', on)
+      document.removeEventListener('webkitfullscreenchange', on)
+    }
   }, [])
+  useEffect(() => {
+    if (!pseudoFs) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onEsc = (e: KeyboardEvent) => e.key === 'Escape' && setPseudoFs(false)
+    window.addEventListener('keydown', onEsc)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onEsc)
+    }
+  }, [pseudoFs])
+  const full = fs || pseudoFs
+
+  async function toggleFullscreen() {
+    const el = wrap.current as (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void }) | null
+    const d = document as Document & { webkitExitFullscreen?: () => void }
+    if (pseudoFs) return setPseudoFs(false)
+    if (fs) {
+      try {
+        screen.orientation?.unlock?.()
+      } catch {
+        /* qo'llanmaydi */
+      }
+      if (document.exitFullscreen) await document.exitFullscreen().catch(() => {})
+      else d.webkitExitFullscreen?.()
+      return
+    }
+    if (!el) return
+    try {
+      if (el.requestFullscreen) await el.requestFullscreen()
+      else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen()
+      else throw new Error('no fullscreen')
+      // Telefonda videoni gorizontal holatga burish (Android Chrome qo'llaydi)
+      const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }
+      await o?.lock?.('landscape').catch(() => {})
+    } catch {
+      setPseudoFs(true)
+    }
+  }
 
   // Bosib turganda 2x
   function holdStart() {
@@ -189,8 +238,11 @@ export function YouTubePlayer({
   }
 
   return (
-    <div ref={wrap} className={`overflow-hidden rounded-2xl bg-black ${fs ? 'flex h-full w-full flex-col' : ''}`}>
-      <div className={`relative ${fs ? 'min-h-0 flex-1' : 'aspect-video'}`}>
+    <div
+      ref={wrap}
+      className={`overflow-hidden bg-black ${full ? 'flex h-full w-full flex-col' : 'rounded-2xl'} ${pseudoFs ? 'pt-safe fixed inset-0 z-[100] h-dvh' : ''}`}
+    >
+      <div className={`relative ${full ? 'min-h-0 flex-1' : 'aspect-video'}`}>
         <div ref={host} className="absolute inset-0 [&_iframe]:h-full [&_iframe]:w-full" />
         {/* Ustidagi qatlam: bosish — pauza, bosib turish — 2x */}
         <div
@@ -257,10 +309,10 @@ export function YouTubePlayer({
           </select>
           <button
             className="rounded-lg p-1.5 hover:bg-white/10"
-            onClick={() => (fs ? document.exitFullscreen() : wrap.current?.requestFullscreen())}
-            title="To'liq ekran"
+            onClick={() => void toggleFullscreen()}
+            title={full ? "To'liq ekrandan chiqish" : "To'liq ekran"}
           >
-            {fs ? <Minimize size={18} /> : <Maximize size={18} />}
+            {full ? <Minimize size={18} /> : <Maximize size={18} />}
           </button>
         </div>
       </div>

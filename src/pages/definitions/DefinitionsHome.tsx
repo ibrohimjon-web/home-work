@@ -8,6 +8,7 @@ import type { Definition } from '@/types'
 import { ExportModal } from './ExportModal'
 import { EditDefinitionModal } from './EditDefinitionModal'
 import { ImportButton, matches, useDefinitionGroups, WordTable } from './shared'
+import { Loading } from '@/components/Loading'
 
 export default function DefinitionsHome() {
   const [params] = useSearchParams()
@@ -64,7 +65,7 @@ export default function DefinitionsHome() {
           {results.length > 0 && <WordTable items={results} q={q} showLesson onEdit={setEditing} />}
         </section>
       ) : loading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading label="So‘zlar yuklanmoqda…" />
       ) : groups.length ? (
         <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {groups.map((g) => (

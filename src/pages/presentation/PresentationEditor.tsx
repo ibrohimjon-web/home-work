@@ -21,6 +21,7 @@ import { Slideshow } from '@/components/presentation/Slideshow'
 import { useUi } from '@/context/UiProvider'
 import { useMyWords } from '@/hooks/useMyWords'
 import { emptySlide, generatePresentation, updatePresentation, usePresentations, type Slide } from '@/services/presentations'
+import { Loading } from '@/components/Loading'
 
 type Mode = 'edit' | 'speech'
 
@@ -117,7 +118,7 @@ export default function PresentationEditor() {
     }
   }
 
-  if (loading) return <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+  if (loading) return <Loading label="Taqdimotlar yuklanmoqda…" />
   if (!pres || !slides)
     return (
       <p className="py-16 text-center text-slate-500">

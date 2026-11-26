@@ -15,6 +15,7 @@ import {
   type Segment,
 } from '@/services/listening'
 import { setRecent } from '@/services/recent'
+import { Loading } from '@/components/Loading'
 
 export default function ListeningPlayer() {
   const { id } = useParams()
@@ -129,7 +130,7 @@ export default function ListeningPlayer() {
     toast('Matn saqlandi')
   }
 
-  if (loading) return <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+  if (loading) return <Loading label="Audiolar yuklanmoqda…" />
   if (!item)
     return (
       <p className="py-16 text-center text-slate-500">

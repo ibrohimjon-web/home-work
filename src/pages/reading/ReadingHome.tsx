@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { BookOpenText, CheckCircle2, Image as ImageIcon, ListChecks, Search } from 'lucide-react'
+import { Loading } from '@/components/Loading'
 import { PageHeader } from '@/components/PageHeader'
 import { useApp } from '@/context/AppProvider'
 import { useReadings, readingId } from '@/services/reading'
 
 export default function ReadingHome() {
   const { lessons } = useApp()
-  const { items } = useReadings()
+  const { items, loading } = useReadings()
   const [params, setParams] = useSearchParams()
   const lessonFilter = Number(params.get('lesson')) || null
   const [q, setQ] = useState('')
@@ -50,6 +51,9 @@ export default function ReadingHome() {
         </select>
       </div>
 
+      {loading ? (
+        <Loading label="Reading matnlari yuklanmoqda…" />
+      ) : (
       <div className="space-y-6">
         {list.map(({ lesson, passages }) => (
           <section key={lesson.id} className="space-y-2">
@@ -92,6 +96,7 @@ export default function ReadingHome() {
         ))}
         {!list.length && <p className="py-10 text-center text-sm text-slate-500">Topilmadi.</p>}
       </div>
+      )}
     </div>
   )
 }

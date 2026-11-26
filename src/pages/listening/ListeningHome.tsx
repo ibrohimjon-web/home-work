@@ -7,6 +7,7 @@ import { useApp } from '@/context/AppProvider'
 import { useUi } from '@/context/UiProvider'
 import { formatSize } from '@/services/files'
 import { addListening, AUDIO_ACCEPT, deleteListening, fmtTime, updateListening, useListening, type ListeningItem } from '@/services/listening'
+import { Loading } from '@/components/Loading'
 
 export default function ListeningHome() {
   const [params, setParams] = useSearchParams()
@@ -75,7 +76,7 @@ export default function ListeningHome() {
       </div>
 
       {loading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading label="Audiolar yuklanmoqda…" />
       ) : list.length ? (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {list.map((i) => {

@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { useApp } from '@/context/AppProvider'
 import { useMurphyProgress, useMurphyUnits, useMurphyVideos, unitId } from '@/services/murphy'
 import { VideosModal } from './VideosModal'
+import { Loading } from '@/components/Loading'
 
 export default function MurphyHome() {
   const { lessons } = useApp()
@@ -72,7 +73,7 @@ export default function MurphyHome() {
       </div>
 
       {loading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+        <Loading />
       ) : (
         <div className="space-y-6">
           {groups.map((g) => (

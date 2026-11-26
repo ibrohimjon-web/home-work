@@ -24,6 +24,7 @@ import { normalizeExercises } from '@/services/exerciseGen'
 import { setRecent } from '@/services/recent'
 import { PagesManager } from './PagesManager'
 import { BlockEditor } from './BlockEditor'
+import { Loading } from '@/components/Loading'
 
 type Tab = 'text' | 'pages' | 'exercises'
 
@@ -178,7 +179,7 @@ export default function ReadingPassage() {
     )
   }
 
-  if (loading) return <p className="py-10 text-center text-sm text-slate-500">Yuklanmoqda…</p>
+  if (loading) return <Loading />
 
   return (
     <div className={showOriginal && tab === 'text' && pages.length ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-6' : ''}>
